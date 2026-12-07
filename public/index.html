@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="referrer" content="no-referrer" />
-  <title>学习计划 · 2026.12 — 2027.01</title>
+  <title>Study Plan Online · 互动学习计划与刷题模板</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#ffe033" />
@@ -35,11 +36,11 @@
       --sh-lg: 4px 4px 0 var(--shadow-color);
       --sh-sm: 2px 2px 0 var(--shadow-color);
 
-      /* 全页严格 4 种字号，最小 12px */
-      --fs-xl: 24px;
-      --fs-lg: 16px;
-      --fs-md: 14px;
-      --fs-sm: 12px;
+      /* 全页严格 4 种字号，放大桌面基础尺寸更易读 */
+      --fs-xl: 28px;
+      --fs-lg: 18px;
+      --fs-md: 16px;
+      --fs-sm: 14px;
 
       /* 圆角：外 8px / 控件 6px / 分段 8px-4px=4px */
       --r-outer: 8px;
@@ -66,20 +67,20 @@
     body.modal-open { overflow: hidden; }
 
     .ti {
-      font-size: 16px;
+      font-size: 18px;
       line-height: 1;
       vertical-align: -2px;
     }
 
     .ti-sm {
-      font-size: 14px;
+      font-size: 15px;
       vertical-align: -1px;
     }
 
     .container {
-      max-width: 1060px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 24px 20px 64px;
+      padding: 28px 28px 72px;
     }
 
     /* 顶栏 */
@@ -100,8 +101,8 @@
     }
 
     .brand-stamp {
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       background: var(--yellow);
       border: var(--b);
       border-radius: var(--r-ctrl);
@@ -111,7 +112,7 @@
       justify-content: center;
     }
 
-    .brand-stamp .ti { font-size: 20px; vertical-align: 0; }
+    .brand-stamp .ti { font-size: 22px; vertical-align: 0; }
 
     .brand h1 {
       font-size: var(--fs-xl);
@@ -140,7 +141,7 @@
       border: var(--b);
       background: var(--surface);
       color: var(--ink);
-      padding: 6px 12px;
+      padding: 8px 14px;
       border-radius: var(--r-ctrl);
       box-shadow: var(--sh-sm);
       font-size: var(--fs-md);
@@ -334,8 +335,8 @@
     .task-item.checked .task-desc { color: var(--ink-muted); }
 
     .checkbox {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border: var(--b);
       border-radius: 4px;
       background: var(--surface);
@@ -349,7 +350,7 @@
       transition: background 0.08s ease, transform 0.06s ease, box-shadow 0.06s ease;
     }
 
-    .checkbox .ti { font-size: 15px; vertical-align: 0; font-weight: 800; }
+    .checkbox .ti { font-size: 16px; vertical-align: 0; font-weight: 800; }
 
     .task-item.checked .checkbox,
     .mini-task.checked .checkbox,
@@ -837,7 +838,7 @@
     .day-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
     .day-card {
@@ -901,13 +902,13 @@
     }
 
     .mini-task .checkbox {
-      width: 17px;
-      height: 17px;
+      width: 19px;
+      height: 19px;
       margin-top: 2px;
       box-shadow: 1px 1px 0 var(--shadow-color);
     }
 
-    .mini-task .checkbox .ti { font-size: 12px; }
+    .mini-task .checkbox .ti { font-size: 13px; }
 
     .mini-text {
       flex: 1;
@@ -1055,7 +1056,7 @@
       border: var(--b);
       border-radius: var(--r-outer);
       box-shadow: 6px 6px 0 var(--shadow-color);
-      max-width: 580px;
+      max-width: 680px;
       width: 100%;
       max-height: 85vh;
       overflow-y: auto;
@@ -1217,8 +1218,8 @@
     .res-chip {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
+      gap: 5px;
+      padding: 4px 10px;
       border: 1.5px solid var(--ink);
       border-radius: 4px;
       background: var(--paper);
@@ -1234,6 +1235,75 @@
     .res-chip:active { transform: translate(2px, 2px); box-shadow: none; }
     .res-chip.has-ans { background: var(--sky); }
     .res-chip.has-ans:hover { background: var(--yellow); }
+
+    /* CTF 刷题直达芯片 */
+    .ctf-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      background: var(--violet);
+      color: var(--ink);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--sh-sm);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease;
+    }
+
+    .ctf-chip.misc { background: var(--teal); }
+    .ctf-chip.tool { background: var(--paper); }
+    .ctf-chip.guide { background: var(--yellow); }
+    .ctf-chip.quiz { background: var(--mint); }
+    .ctf-chip:hover { background: var(--yellow); }
+    .ctf-chip.guide:hover { background: var(--mint); }
+    .ctf-chip:active { transform: translate(2px, 2px); box-shadow: none; }
+
+    .btn.btn-quiz { background: var(--sky); }
+    .btn.btn-quiz:hover { background: var(--yellow); }
+
+    .ctf-plat {
+      padding: 0 4px;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      background: var(--surface);
+      font-size: var(--fs-sm);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .ctf-hub-card {
+      background: var(--surface);
+      border: var(--b);
+      border-radius: var(--r-outer);
+      box-shadow: var(--sh-lg);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .ctf-hub-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--fs-md);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .ctf-misc-wrap {
+      margin-top: 14px;
+    }
+
+    .ctf-misc-row {
+      padding: 14px 18px;
+    }
+
+    .ctf-misc-row + .ctf-misc-row {
+      border-top: var(--b);
+    }
 
     /* 资料与真题面板 */
     .res-toolbar {
@@ -1324,9 +1394,9 @@
 
     /* PDF 阅览器弹窗 */
     .modal.modal-pdf {
-      max-width: 1080px;
+      max-width: 1320px;
       width: 96vw;
-      height: min(88vh, 860px);
+      height: min(90vh, 940px);
       max-height: 92vh;
       padding: 0;
       display: flex;
@@ -1426,6 +1496,12 @@
     }
 
     @media (max-width: 600px) {
+      :root {
+        --fs-xl: 22px;
+        --fs-lg: 16px;
+        --fs-md: 15px;
+        --fs-sm: 13px;
+      }
       .container { padding: 16px 14px 48px; }
       .milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .milestone-item:nth-child(3),
@@ -1446,11 +1522,13 @@
     <header class="topbar">
       <div class="brand">
         <span class="brand-stamp"><i class="ti ti-list-check"></i></span>
-        <h1>学习计划</h1>
-        <span class="brand-range">2026.12.07 — 2027.01.13</span>
+        <h1>学习计划模板</h1>
+        <span class="brand-range">v2.0 · 14 天示例日程</span>
       </div>
       <div class="top-actions">
-        <button class="btn" onclick="jumpToResources()"><i class="ti ti-folders"></i>资料真题</button>
+        <a class="btn" id="top-quiz-btn" href="files/quiz/index.html"><i class="ti ti-checklist"></i>互动刷题</a>
+        <a class="btn" id="top-guides-btn" href="files/guides/index.html"><i class="ti ti-bulb"></i>速通讲义</a>
+        <button class="btn" onclick="jumpToResources()"><i class="ti ti-folders"></i>资料题库</button>
         <button class="btn" onclick="exportBackup()"><i class="ti ti-download"></i>导出</button>
         <button class="btn" onclick="document.getElementById('import-file').click()"><i class="ti ti-upload"></i>导入</button>
         <input id="import-file" type="file" accept=".json" style="display:none" onchange="importBackup(event)" />
@@ -1464,7 +1542,7 @@
         <div class="today-box">
           <div class="hero-header">
             <div class="hero-title-row">
-              <span class="hero-date" id="hero-date-text">12/07 周一</span>
+              <span class="hero-date" id="hero-date-text">Day 1</span>
               <span class="hero-meta" id="hero-meta-text"></span>
             </div>
             <div class="day-nav">
@@ -1483,7 +1561,7 @@
             <span class="note-label-left"><i class="ti ti-notebook ti-sm"></i>随手记</span>
             <span id="note-saved-tip"></span>
           </div>
-          <textarea class="note-input" id="daily-note" placeholder="记录错题、Payload 或今日进度"></textarea>
+          <textarea class="note-input" id="daily-note" placeholder="记录错题卡点、公式心得或今日学习进度（自动保存在本机）"></textarea>
         </div>
       </div>
 
@@ -1515,18 +1593,18 @@
         <div class="side-box">
           <div class="side-heading">
             <span class="side-heading-left"><i class="ti ti-flag"></i>整体进度</span>
-            <span class="side-heading-sub" id="streak-text">0 / 38 天</span>
+            <span class="side-heading-sub" id="streak-text">0 / 14 天</span>
           </div>
           <div class="prog-row">
-            <div class="prog-label"><span>全部任务</span><span id="prog-all-text">0 / 85</span></div>
+            <div class="prog-label"><span>全部任务</span><span id="prog-all-text">0 / 0</span></div>
             <div class="prog-bar"><div class="prog-fill" id="prog-all-bar" style="width:0%"></div></div>
           </div>
           <div class="prog-row">
-            <div class="prog-label"><span>高数与线代</span><span id="prog-math-text">0 / 50</span></div>
+            <div class="prog-label"><span>数学专题</span><span id="prog-math-text">0 / 0</span></div>
             <div class="prog-bar"><div class="prog-fill math" id="prog-math-bar" style="width:0%"></div></div>
           </div>
           <div class="prog-row">
-            <div class="prog-label"><span>Web学习 7 章</span><span id="prog-club-text">0 / 7</span></div>
+            <div class="prog-label"><span>Web 安全路线</span><span id="prog-club-text">0 / 6</span></div>
             <div class="prog-bar"><div class="prog-fill club" id="prog-club-bar" style="width:0%"></div></div>
           </div>
         </div>
@@ -1535,9 +1613,9 @@
 
     <div class="section-head">
       <div class="tabs">
-        <button class="tab-btn active" data-panel="timeline" onclick="switchPanel('timeline', this)"><i class="ti ti-calendar-event"></i><span>全部日程 (38天)</span></button>
-        <button class="tab-btn" data-panel="resources" onclick="switchPanel('resources', this)"><i class="ti ti-folders"></i><span>资料与真题 (<span id="res-tab-count">14</span>)</span></button>
-        <button class="tab-btn" data-panel="club" onclick="switchPanel('club', this)"><i class="ti ti-book-2"></i><span>Web学习目录 (7章)</span></button>
+        <button class="tab-btn active" data-panel="timeline" onclick="switchPanel('timeline', this)"><i class="ti ti-calendar-event"></i><span>全部日程 (14天)</span></button>
+        <button class="tab-btn" data-panel="resources" onclick="switchPanel('resources', this)"><i class="ti ti-folders"></i><span>资料与题库 (<span id="res-tab-count">5</span>)</span></button>
+        <button class="tab-btn" data-panel="club" onclick="switchPanel('club', this)"><i class="ti ti-flag"></i><span>信安与 CTF (6章)</span></button>
       </div>
       <button class="btn btn-ghost" onclick="confirmReset()"><i class="ti ti-trash ti-sm"></i>清空记录</button>
     </div>
@@ -1545,10 +1623,10 @@
     <section class="panel active" id="panel-timeline">
       <div class="filter-bar" id="timeline-filter">
         <button class="filter-btn active" onclick="setFilter('all', this)">全部</button>
-        <button class="filter-btn" onclick="setFilter('stage1', this)">四级周</button>
-        <button class="filter-btn" onclick="setFilter('stage2', this)">长城杯</button>
-        <button class="filter-btn" onclick="setFilter('stage3', this)">期末周</button>
-        <button class="filter-btn" onclick="setFilter('stage4', this)">考试三天</button>
+        <button class="filter-btn" onclick="setFilter('stage1', this)">基础夯实</button>
+        <button class="filter-btn" onclick="setFilter('stage2', this)">专题突破</button>
+        <button class="filter-btn" onclick="setFilter('stage3', this)">实战模拟</button>
+        <button class="filter-btn" onclick="setFilter('stage4', this)">考前冲刺</button>
         <button class="filter-btn" onclick="setFilter('undone', this)">未完成</button>
       </div>
       <div class="day-grid" id="day-grid"></div>
@@ -1561,33 +1639,35 @@
           <button class="filter-btn" onclick="setResFilter('math', this)">高数</button>
           <button class="filter-btn" onclick="setResFilter('lin', this)">线代</button>
           <button class="filter-btn" onclick="setResFilter('c', this)">C语言</button>
-          <button class="filter-btn" onclick="setResFilter('eng', this)">通用英语</button>
-          <button class="filter-btn" onclick="setResFilter('exam', this)">仅看真题</button>
-          <button class="filter-btn" onclick="setResFilter('tutor', this)">仅看辅导</button>
+          <button class="filter-btn" onclick="setResFilter('eng', this)">英语</button>
         </div>
         <div class="res-search-wrap">
-          <input class="res-search" id="res-search-input" type="search" placeholder="搜索试卷/知识点（如：级数、二次型、文件）" oninput="setResSearch(this.value)" />
-          <a class="btn" href="https://github.com/JNSEC-OpenSource-Community/JNU-EXAM" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github ti-sm"></i>全库</a>
+          <input class="res-search" id="res-search-input" type="search" placeholder="搜索示例卷或知识点（如：极限、矩阵、指针）" oninput="setResSearch(this.value)" />
         </div>
       </div>
       <div class="flat-list" id="res-list"></div>
     </section>
 
     <section class="panel" id="panel-club">
+      <div class="ctf-hub-card" id="ctf-platforms"></div>
       <div class="flat-list" id="club-list"></div>
+      <div class="ctf-misc-wrap">
+        <div class="flat-list" id="ctf-misc-list"></div>
+      </div>
     </section>
 
     <footer class="site-footer">
-      <span class="footer-meta">Study Plan · 2026.12 — 2027.01</span>
+      <span class="footer-meta">Study Plan Online · Open-Source Template v2.0</span>
       <a class="btn" href="https://github.com/lycat475/study-plan-online" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub 仓库</a>
     </footer>
   </div>
-  <!-- PDF 阅览器弹窗 -->
+
+  <!-- 资料 / 答案在线预览弹窗 -->
   <div class="modal-backdrop" id="pdf-modal" onclick="closeModalOnBackdrop(event, 'pdf-modal')">
     <div class="modal modal-pdf">
       <div class="pdf-head" id="pdf-head">
         <div class="pdf-title-wrap">
-          <span class="pdf-mode-tag" id="pdf-mode-tag">原卷</span>
+          <span class="pdf-mode-tag" id="pdf-mode-tag">资料</span>
           <span class="pdf-title" id="pdf-title">资料预览</span>
         </div>
         <div class="pdf-actions">
@@ -1599,8 +1679,8 @@
       </div>
       <iframe class="pdf-frame" id="pdf-frame" title="资料预览"></iframe>
       <div class="pdf-foot">
-        <span id="pdf-foot-note">支持在线浏览与试卷/答案一键切换</span>
-        <span>手机端如无法内嵌显示，点右上角「新标签」或「下载」查看</span>
+        <span id="pdf-foot-note">支持在线浏览 PDF 与防剧透 HTML 解答页</span>
+        <span>移动端如无法内嵌显示，可点击右上角「新标签」查看</span>
       </div>
     </div>
   </div>
@@ -1608,331 +1688,178 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'study_chill_dashboard_v1';
+    const STORAGE_KEY = 'study_plan_template_v2';
 
+    // 示例关键节点（按需替换为你的真实考试或项目截止日期）
     const MILESTONES = [
-      { id: 'cet4', name: '四级考试', date: '2026-12-12' },
-      { id: 'reg', name: '长城杯截止', date: '2026-12-13' },
-      { id: 'ciscn', name: '长城杯初赛', date: '2026-12-27' },
-      { id: 'finals', name: '期末开考', date: '2027-01-11' }
+      { id: 'ms1', name: '英语水平模拟', date: '2026-12-10' },
+      { id: 'ms2', name: '技术赛报名截止', date: '2026-12-12' },
+      { id: 'ms3', name: '综合模拟演练', date: '2026-12-17' },
+      { id: 'ms4', name: '期末考试周', date: '2026-12-20' }
     ];
+
+    // 公开安全练习平台与工具导航（均为公开合法学习平台）
+    const CTF_PLATFORMS = [
+      { plat: 'BUUCTF', name: '公开综合题库', url: 'https://buuoj.cn/challenges' },
+      { plat: 'NSSCTF', name: '真题分类刷题', url: 'https://www.nssctf.cn/problem' },
+      { plat: 'CTFHub', name: 'Web 技能树', url: 'https://www.ctfhub.com/#/skilltree' },
+      { plat: 'CTFshow', name: 'Web 入门系列', url: 'https://ctf.show/challenges' },
+      { plat: '工具', name: 'CyberChef 编解码', url: 'https://gchq.github.io/CyberChef/' },
+      { plat: '靶场', name: 'Vulhub Docker 靶场', url: 'https://github.com/vulhub/vulhub' }
+    ];
+
+    const CTF_CHALLENGES = [
+      { id: 'ctf_cyberchef', plat: '工具', name: 'CyberChef 在线编解码', url: 'https://gchq.github.io/CyberChef/', kind: 'tool', hint: 'Base64 / Hex / URL / ROT13 一站式解码' },
+      { id: 'ctf_buu', plat: 'BUUCTF', name: 'BUUCTF 综合练习题库', url: 'https://buuoj.cn/challenges', kind: 'web', hint: '适合入门阶段按标签刷 Web / Misc 题' },
+      { id: 'ctf_nss', plat: 'NSSCTF', name: 'NSSCTF 题库大厅', url: 'https://www.nssctf.cn/problem', kind: 'web', hint: '可按难度与方向筛选公开赛题' },
+      { id: 'ctf_hub', plat: 'CTFHub', name: 'CTFHub 技能树', url: 'https://www.ctfhub.com/#/skilltree', kind: 'web', hint: '系统化的 HTTP / SQLi / 文件包含入门训练' },
+      { id: 'ctf_vulhub', plat: 'Vulhub', name: 'Vulhub 本地隔离靶场', url: 'https://github.com/vulhub/vulhub', kind: 'tool', hint: '使用 Docker Compose 搭建本地学习环境（建议绑定 127.0.0.1）' }
+    ];
+    const CTF_MAP = Object.fromEntries(CTF_CHALLENGES.map(c => [c.id, c]));
 
     const CLUB_MODULES = [
-      { id: 'c1', name: '1. 前端基础以及基本工具的使用', tier: '赛前必补', tip: '熟悉 BurpSuite 抓包改包、F12、HackBar 基本操作' },
-      { id: 'c2', name: '2. php python java 基础', tier: '赛前必补（跳过Java）', tip: '只看 PHP 弱类型/超全局变量 + Python requests 发包' },
-      { id: 'c3', name: '3. 数据库 & sql注入', tier: '赛前必补', tip: '巩固联合注入、报错注入 + sqlmap 基础命令' },
-      { id: 'c4', name: '4. 文件包含 + 文件上传', tier: '赛前必补', tip: '掌握 php://filter 伪协议与前端/MIME/.htaccess 绕过' },
-      { id: 'c5', name: '5. php rce', tier: '赛前必补', tip: '熟悉命令执行函数与空格/引号/关键词过滤绕过' },
-      { id: 'c6', name: '6. PHP 反序列化', tier: '赛前入门', tip: '记住常见魔术方法与简单序列化脚本，复杂 POP 链先跳过' },
-      { id: 'c7', name: '7. Docker 和漏洞复现', tier: '考前扫盲', tip: '掌握 5 条 Docker 起靶场命令；CVE 复现留到寒假' }
+      { id: 'c1', name: '1. HTTP 协议与浏览器抓包基础', tier: '入门必修', tip: '熟悉浏览器 F12 Network 面板、请求头/响应头与 Cookie 机制', guide: 'g_demo_sec', ctf: ['ctf_hub'] },
+      { id: 'c2', name: '2. 后端语言基础（PHP / Python）', tier: '入门必修', tip: '掌握基本请求参数处理、类型比较与 Python requests 脚本基础', guide: 'g_demo_sec', ctf: ['ctf_nss'] },
+      { id: 'c3', name: '3. 数据库安全与参数化查询', tier: '核心专题', tip: '理解 SQL 注入原理及预编译语句（Prepared Statements）防御', guide: 'g_demo_sec', ctf: ['ctf_buu'] },
+      { id: 'c4', name: '4. 文件包含、文件上传与路径校验', tier: '核心专题', tip: '理解白名单校验、随机文件名与目录穿越防护', guide: 'g_demo_sec', ctf: ['ctf_hub'] },
+      { id: 'c5', name: '5. 命令执行安全与输入白名单', tier: '核心专题', tip: '掌握无 Shell 参数数组启动进程（shell=False）与严格格式校验', guide: 'g_demo_sec', ctf: ['ctf_nss'] },
+      { id: 'c6', name: '6. Docker 容器化本地靶场安全实践', tier: '实验环境', tip: '掌握 docker compose 启停与 127.0.0.1 本地回环端口隔离', guide: 'g_demo_sec', ctf: ['ctf_vulhub'] }
     ];
 
-    const FILES_BASE = location.pathname.endsWith('study_dashboard.html') ? 'public/files/' : 'files/';
+    const CTF_MISC_TRACKS = [
+      { title: 'Misc 专题 · 编码识别与古典密码', tip: '熟悉 Base64 / Base32 / Hex / URL / ROT13 特征与多层解码流程', guide: 'g_demo_sec', ctf: ['ctf_cyberchef', 'ctf_buu'] }
+    ];
 
+    const FILES_BASE = 'files/';
+
+    // 示例资源列表（均为仓内自带的开源示例页面，无断链）
     const RESOURCES = [
-      // 开源历年真题直链（来源于 JNSEC-OpenSource-Community/JNU-EXAM；如需内嵌本地 PDF，请将文件放进 public/files/ 并改用 file 字段）
-      { id: 'gs_2022', subject: 'math', subjectLabel: '高数', kind: 'exam', title: 'JNU 2022级 高等数学Ⅰ(1) 期末真题', short: '22级高数卷', extUrl: 'https://github.com/JNSEC-OpenSource-Community/JNU-EXAM/blob/main/data/%E7%A7%91%E7%9B%AE/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%20I/2022%E7%BA%A7%E8%A1%A5%E8%80%83%E5%8D%B7/2022%E7%BA%A7%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6I(1)%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E5%8D%B7.pdf', note: '来源于 JNU-EXAM 开源题库，点击前往 GitHub 浏览或下载' },
-      { id: 'gs_2023A', subject: 'math', subjectLabel: '高数', kind: 'exam', title: 'JNU 2023级 高等数学Ⅰ(1) A卷', short: '23级高数A', extUrl: 'https://github.com/JNSEC-OpenSource-Community/JNU-EXAM/blob/main/data/%E7%A7%91%E7%9B%AE/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%20I/2023%E7%BA%A7%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6I(1)A--%E7%A9%BA%E7%99%BD%E5%8D%B7.pdf', note: '来源于 JNU-EXAM 开源题库，配套评分细则见同目录' },
-      { id: 'gs_2024A', subject: 'math', subjectLabel: '高数', kind: 'exam', title: 'JNU 2024级 高等数学Ⅰ(1) A卷', short: '24级高数A', extUrl: 'https://github.com/JNSEC-OpenSource-Community/JNU-EXAM/blob/main/data/%E7%A7%91%E7%9B%AE/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%20I/2024%E7%BA%A7%E9%AB%98%E6%95%B0I(1)A%E8%AF%95%E5%8D%B7.pdf', note: '来源于 JNU-EXAM 开源题库，含 10 分旋转体 + 10 分幂级数大题' },
-      { id: 'gs_2024B', subject: 'math', subjectLabel: '高数', kind: 'exam', title: 'JNU 2024级 高等数学Ⅰ(1) B卷', short: '24级高数B', extUrl: 'https://github.com/JNSEC-OpenSource-Community/JNU-EXAM/blob/main/data/%E7%A7%91%E7%9B%AE/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%20I/2024%E7%BA%A7%E9%AB%98%E6%95%B0I(1)B%E7%A9%BA%E7%99%BD%E8%AF%95%E5%8D%B7.pdf', note: '可单独抽无穷级数与积分大题加练' },
-      { id: 'lin_2023A', subject: 'lin', subjectLabel: '线代', kind: 'exam', title: 'JNU 2023秋 线性代数Ⅰ A卷', short: '23秋线代A', extUrl: 'https://github.com/JNSEC-OpenSource-Community/JNU-EXAM/blob/main/data/%E7%A7%91%E7%9B%AE/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%20I/2023-1A/2023%E7%A7%8B%E7%BA%BF%E4%BB%A31A%E8%AF%95%E5%8D%B7.pdf', note: '来源于 JNU-EXAM 开源题库' },
-      { id: 'lin_2024A', subject: 'lin', subjectLabel: '线代', kind: 'exam', title: 'JNU 2024级 线性代数Ⅰ A卷', short: '24级线代A', extUrl: 'https://github.com/JNSEC-OpenSource-Community/JNU-EXAM/blob/main/data/%E7%A7%91%E7%9B%AE/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%20I/2024.12/2024%E7%BA%A7%E3%80%8A%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E2%85%A0%E3%80%8B%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7(A)(2).pdf', note: '含过渡矩阵与正定证明，配参考答案' },
-      { id: 'lin_2025A', subject: 'lin', subjectLabel: '线代', kind: 'exam', title: 'JNU 2025秋 线性代数Ⅰ A卷（附解析）', short: '25秋线代A', extUrl: 'https://github.com/JNSEC-OpenSource-Community/JNU-EXAM/blob/main/data/%E7%A7%91%E7%9B%AE/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%20I/2025%E7%A7%8B%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B01A%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E5%8D%B7%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88(2).pdf', note: '来源于 JNU-EXAM 开源题库' },
-      { id: 'lin_2025B', subject: 'lin', subjectLabel: '线代', kind: 'exam', title: 'JNU 2025秋 线性代数Ⅰ B卷（附解析）', short: '25秋线代B', extUrl: 'https://github.com/JNSEC-OpenSource-Community/JNU-EXAM/blob/main/data/%E7%A7%91%E7%9B%AE/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%20I/2025%E7%A7%8B%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B01%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E5%8D%B7B%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88(2).pdf', note: '补充加练核心大题用' },
-      { id: 'c_2026mid', subject: 'c', subjectLabel: 'C语言', kind: 'exam', title: 'JNU 2026《C语言程序设计》期中卷', short: '26C语言期中', extUrl: 'https://github.com/JNSEC-OpenSource-Community/JNU-EXAM/blob/main/data/%E7%A7%91%E7%9B%AE/C/2026-2027-1%20%E4%BA%BA%E6%9C%BA%E5%AD%A6%E9%99%A2/2026-2027%20%E5%AD%A6%E5%B9%B4%E3%80%8AC%E8%AF%AD%E8%A8%80%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E3%80%8B%E6%9C%9F%E4%B8%AD%E8%80%83%E8%AF%95%E5%8D%B7.pdf', note: '最新期中题型与高频陷阱参考' },
-      { id: 'c_2020A', subject: 'c', subjectLabel: 'C语言', kind: 'exam', title: 'JNU 2020-2021《C语言程序设计》期末 A 卷', short: '20级C期末A', extUrl: 'https://github.com/JNSEC-OpenSource-Community/JNU-EXAM/blob/main/data/%E7%A7%91%E7%9B%AE/C/2020-2021-1-C%E8%AF%AD%E8%A8%80%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%20A%E5%8D%B7%E2%80%94%E2%80%94%E8%80%83%E8%AF%95%E5%8D%B7%EF%BC%88QXZ%EF%BC%89V1.pdf', note: '含文件读写 + 结构体高频考点' },
-      { id: 'c_2022A', subject: 'c', subjectLabel: 'C语言', kind: 'exam', title: 'JNU 2022-12《C语言程序设计》期末 A 卷（附答案）', short: '22级C期末A', extUrl: 'https://github.com/JNSEC-OpenSource-Community/JNU-EXAM/blob/main/data/%E7%A7%91%E7%9B%AE/C/2022-12-01C%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95A%E5%8D%B7%EF%BC%88%E9%99%84%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%89.pdf', note: '含 fopen/fseek/fgets/rewind 文件读写与结构体排序' },
-      { id: 'eng_2025', subject: 'eng', subjectLabel: '通用英语', kind: 'exam', title: 'JNU 2025《大学英语》水平考试模拟卷', short: '25英语模拟卷', extUrl: 'https://github.com/JNSEC-OpenSource-Community/JNU-EXAM/blob/main/data/%E7%A7%91%E7%9B%AE/%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD/%E7%BB%83%E4%B9%A0%E9%A2%98/2025%E3%80%8A%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD%E3%80%8B%E6%B0%B4%E5%B9%B3%E8%80%83%E8%AF%95%E6%A8%A1%E6%8B%9F%E5%8D%B7%20%E8%AF%95%E9%A2%98.pdf', note: '听力35% + 阅读45% + 写作' },
-      { id: 'eng_mp3', subject: 'eng', subjectLabel: '通用英语', kind: 'audio', title: 'JNU 2025 模拟卷配套听力录音（MP3）', short: '英语听力MP3', extUrl: 'https://raw.githubusercontent.com/JNSEC-OpenSource-Community/JNU-EXAM/main/data/%E7%A7%91%E7%9B%AE/%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD/%E7%BB%83%E4%B9%A0%E9%A2%98/2025%E3%80%8A%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD%E3%80%8B%E6%B0%B4%E5%B9%B3%E8%80%83%E8%AF%95%E6%A8%A1%E6%8B%9F%E5%8D%B7%20%E5%90%AC%E5%8A%9B%E5%BD%95%E9%9F%B3.mp3', note: '配套 2025 模拟卷使用' },
-      { id: 'eng_essays', subject: 'eng', subjectLabel: '通用英语', kind: 'exam', title: 'JNU 大学英语《优秀作文》范文集', short: '优秀作文集', extUrl: 'https://github.com/JNSEC-OpenSource-Community/JNU-EXAM/blob/main/data/%E7%A7%91%E7%9B%AE/%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD/%E7%BB%83%E4%B9%A0%E9%A2%98/%E4%BC%98%E7%A7%80%E4%BD%9C%E6%96%87.pdf', note: '考前速览常用句式' }
+      { id: 'demo_math', subject: 'math', subjectLabel: '高等数学', kind: 'tutor', title: '高等数学 · 极限、导数与积分示例卷（6 题）', short: '高数示例卷', file: 'tutor/demo_solution.html', note: '包含单选、自动填空、公式自判与 2 道大题自判，点击「互动刷题」体验全流程' },
+      { id: 'demo_lin', subject: 'lin', subjectLabel: '线性代数', kind: 'tutor', title: '线性代数 · 矩阵、方程组与特征值示例卷（5 题）', short: '线代示例卷', file: 'tutor/demo_solution.html', note: '包含行列式、逆矩阵自判及齐次方程组/实对称矩阵正交对角化大题' },
+      { id: 'demo_c', subject: 'c', subjectLabel: 'C语言', kind: 'tutor', title: 'C语言 · 语法细节、指针与编程示例卷（5 题）', short: 'C语言示例卷', file: 'tutor/demo_solution.html', note: '包含代码高亮选择、判断、程序填空与 1 道 GCC 验证编程大题' },
+      { id: 'demo_eng', subject: 'eng', subjectLabel: '大学英语', kind: 'tutor', title: '大学英语 · 词汇与短篇阅读示例卷（4 题）', short: '英语示例卷', file: 'quiz/index.html?paper=demo_eng', note: '演示可折叠英语阅读原文卡片与随题即时解析' },
+      { id: 'demo_sol', subject: 'math', subjectLabel: '综合示例', kind: 'tutor', title: '防剧透折叠参考解答示例页（HTML）', short: '折叠答案页', file: 'tutor/demo_solution.html', embeddedAns: true, note: '展示如何在页面弹窗内直接打开带 KaTeX 公式与思路提示的折叠答案页' }
     ];
-
     const RESOURCE_MAP = Object.fromEntries(RESOURCES.map(r => [r.id, r]));
 
+    // 凡属于本集合的资料 ID，在每日任务卡上自动显示薄荷绿「互动刷题」直达按钮
+    const QUIZ_PAPER_IDS = new Set(['demo_math', 'demo_lin', 'demo_c', 'demo_eng']);
+
+    // 每日任务 ID → 速通讲义 ID 映射（自动生成黄色「今日知识点讲义」按钮）
+    const TASK_GUIDE_MAP = {
+      '2026-12-07-1': 'g_demo_math',
+      '2026-12-08-1': 'g_demo_lin',
+      '2026-12-09-1': 'g_demo_c',
+      '2026-12-10-1': 'g_demo_math',
+      '2026-12-11-1': 'g_demo_sec',
+      '2026-12-12-1': 'g_demo_lin',
+      '2026-12-13-1': 'g_demo_math',
+      '2026-12-14-1': 'g_demo_sec',
+      '2026-12-15-1': 'g_demo_c',
+      '2026-12-16-1': 'g_demo_lin',
+      '2026-12-17-1': 'g_demo_math',
+      '2026-12-18-1': 'g_demo_c',
+      '2026-12-19-1': 'g_demo_math',
+      '2026-12-20-1': 'g_demo_lin'
+    };
+
+    // 14 天通用示例日程（按需增删改写为你自己的完整复习计划）
     const DAYS = [
       {
-        date: '2026-12-07', weekday: '周一', stage: 'stage1', stageName: '四级周',
+        date: '2026-12-07', weekday: '周一', stage: 'stage1', stageName: '基础夯实',
         tasks: [
-          { id: '2026-12-07-1', tag: 'math', tagLabel: '高数·地基①', dur: '65m', title: '等价无穷小替换 + 两个重要极限（从零手算 4 题）', desc: '先点开「极限练习」答案第 1 页背等价无穷小表，照写 2 题再合书独立重算 4 题。', res: ['gs_limit'] },
-          { id: '2026-12-07-2', tag: 'cet', tagLabel: '四级', dur: '35m', title: '刷 1 套最新四级真题听力', desc: '熟悉语速、涂卡节奏与视听一致套路。' },
-          { id: '2026-12-07-3', tag: 'comp', tagLabel: '长城杯', dur: '15m', title: '确认队伍报名状态（12/13 截止）', desc: '和队友确认分工（主攻 Web + Misc）。' }
+          { id: '2026-12-07-1', tag: 'math', tagLabel: '高数·极限', dur: '60m', title: '等价无穷小与洛必达法则核心复习', desc: '先看速通讲义梳理 4 种未定式工具，再进互动刷题台练完选填与大题自判。', res: ['demo_math', 'demo_sol'] },
+          { id: '2026-12-07-2', tag: 'eng', tagLabel: '英语·阅读', dur: '35m', title: '精练 1 篇短篇阅读与高频词汇', desc: '体验阅读原文折叠卡片与即时同义替换解析。', res: ['demo_eng'] }
         ]
       },
       {
-        date: '2026-12-08', weekday: '周二', stage: 'stage1', stageName: '四级周',
+        date: '2026-12-08', weekday: '周二', stage: 'stage1', stageName: '基础夯实',
         tasks: [
-          { id: '2026-12-08-1', tag: 'math', tagLabel: '高数·地基②', dur: '70m', title: '洛必达法则 + 5 个常用泰勒展开式（背默+独立算通 3 题）', desc: '看第三章知识梳理中的洛必达与泰勒避坑要点，背熟 5 个常用展开式再套极限题。', res: ['gs_summary', 'gs_limit'] },
-          { id: '2026-12-08-2', tag: 'lin', tagLabel: '线代·起步①', dur: '45m', title: '二三阶行列式展开 + 矩阵加减/乘法/转置基本手算', desc: '从零找回矩阵乘法“行乘列”手感，刷矩阵与方程组 15 题前段（自带逐题精讲稿）。', res: ['lin_1124'] }
+          { id: '2026-12-08-1', tag: 'lin', tagLabel: '线代·矩阵', dur: '60m', title: '行列式性质与初等行变换求逆', desc: '熟记 |kA| = k^n |A| 与 (A|E)→(E|A^-1)，完成后刷线代示例卷。', res: ['demo_lin'] },
+          { id: '2026-12-08-2', tag: 'web', tagLabel: '安全·工具', dur: '35m', title: '熟悉浏览器 F12 抓包与 CyberChef 编解码', desc: '掌握 Base64 / Hex / ROT13 外观识别与多层解码。', ctf: ['ctf_cyberchef', 'ctf_hub'] }
         ]
       },
       {
-        date: '2026-12-09', weekday: '周三', stage: 'stage1', stageName: '四级周',
+        date: '2026-12-09', weekday: '周三', stage: 'stage1', stageName: '基础夯实',
         tasks: [
-          { id: '2026-12-09-1', tag: 'math', tagLabel: '高数·地基③', dur: '70m', title: '函数连续与间断点 + 背默 16 个基本求导公式', desc: '刷连续与导数练习 1（配答案），同步默写课本基本求导公式表一遍。', res: ['gs_cd1'] },
-          { id: '2026-12-09-2', tag: 'cet', tagLabel: '四级', dur: '40m', title: '刷 1 套四级听力 + 速记 1 套作文模板', desc: '通过真题听力保手感，背熟一套顺口作文模板。' }
+          { id: '2026-12-09-1', tag: 'c', tagLabel: 'C语言·基础', dur: '60m', title: 'sizeof / strlen、短路求值与指针优先级', desc: '对照 C 语言速查讲义过一遍高频笔试陷阱，再刷互动示例卷。', res: ['demo_c'] },
+          { id: '2026-12-09-2', tag: 'eng', tagLabel: '英语·语法', dur: '30m', title: '复盘倒装句与常用写作连接词', desc: '整理 1 套清晰的三段式议论文结构框架。', res: ['demo_eng'] }
         ]
       },
       {
-        date: '2026-12-10', weekday: '周四', stage: 'stage1', stageName: '四级周',
+        date: '2026-12-10', weekday: '周四', stage: 'stage1', stageName: '基础夯实', isExam: true,
         tasks: [
-          { id: '2026-12-10-1', tag: 'math', tagLabel: '高数·求导①', dur: '75m', title: '四则/复合函数/隐函数/分段函数求导（独立算通 6 题）', desc: '先做导数精选空白题再一键切红蓝手写板书解析核对（JNU 必考 7 分计算题）。', res: ['gs_deriv_notes'] },
-          { id: '2026-12-10-2', tag: 'cet', tagLabel: '四级', dur: '25m', title: '速做 1 篇四级翻译 + 默写作文模板', desc: '保证句式稳妥、意思准确即可。' },
-          { id: '2026-12-10-3', tag: 'math', tagLabel: '平时分', dur: '10m', title: '核对高数 / 线代 / C 平时作业有无漏交', desc: '拿满平时分是基础薄弱稳过的最大安全垫。' }
+          { id: '2026-12-10-1', tag: 'math', tagLabel: '高数·积分', dur: '65m', title: '对称区间定积分奇偶性与分部积分专项', desc: '独立手算示例卷积分与级数大题，对照步骤自判并收录错题本。', res: ['demo_math'] },
+          { id: '2026-12-10-2', tag: 'eng', tagLabel: '英语·模拟', dur: '40m', title: '限时完成英语水平模拟热身', desc: '控制阅读与词汇配速，整理生词到随手记。', res: ['demo_eng'] }
         ]
       },
       {
-        date: '2026-12-11', weekday: '周五', stage: 'stage1', stageName: '四级周',
+        date: '2026-12-11', weekday: '周五', stage: 'stage2', stageName: '专题突破',
         tasks: [
-          { id: '2026-12-11-1', tag: 'math', tagLabel: '公式保鲜', dur: '20m', title: '默写等价无穷小 + 16 个求导公式（不碰难题）', desc: '对照极限答案第 1 页等价无穷小表与手写求导笔记，15–20 分钟巩固，今晚不熬夜。', res: ['gs_limit', 'gs_deriv_notes'] },
-          { id: '2026-12-11-2', tag: 'cet', tagLabel: '考前', dur: '20m', title: '听 15m 听力 + 核对准考证/身份证/耳机/2B铅笔，23:00 睡', desc: '轻松上场，早睡保精力。' }
+          { id: '2026-12-11-1', tag: 'web', tagLabel: 'Web·防御', dur: '50m', title: '梳理 SQL 注入与命令执行防御基线', desc: '阅读安全讲义，在公开题库完成 1–2 道入门 Web 题并总结修补方案。', ctf: ['ctf_buu', 'ctf_nss'] },
+          { id: '2026-12-11-2', tag: 'c', tagLabel: 'C语言·编程', dur: '45m', title: '独立手写数组逆序与最值函数并在本地编译验证', desc: '养成开启 -Wall -Wextra 零警告编译的好习惯。', res: ['demo_c'] }
         ]
       },
       {
-        date: '2026-12-12', weekday: '周六', stage: 'stage1', stageName: '四级周', isExam: true,
+        date: '2026-12-12', weekday: '周六', stage: 'stage2', stageName: '专题突破',
         tasks: [
-          { id: '2026-12-12-1', tag: 'cet', tagLabel: '考试', dur: '08:30报到 / 09:00–11:20', title: '大学英语四级笔试（具体考场见准考证）', desc: '08:30 报到，带准考证、身份证、耳机、2B铅笔，听力放完立刻涂卡。' },
-          { id: '2026-12-12-2', tag: 'comp', tagLabel: '长城杯', dur: '5m', title: '最终确认长城杯官网报名通过', desc: '明晚 24:00 截止，考完下午彻底放松。' }
+          { id: '2026-12-12-1', tag: 'lin', tagLabel: '线代·方程组', dur: '65m', title: '行最简形求齐次基础解系与非齐次通解', desc: '对照线代讲义一步步消元，算完代入原方程验算。', res: ['demo_lin'] },
+          { id: '2026-12-12-2', tag: 'comp', tagLabel: '节点确认', dur: '15m', title: '确认技术赛报名状态与团队分工', desc: '核对报名信息与工具环境是否就绪。' }
         ]
       },
       {
-        date: '2026-12-13', weekday: '周日', stage: 'stage2', stageName: '长城杯', isRest: true, blogId: 'b1',
+        date: '2026-12-13', weekday: '周日', stage: 'stage2', stageName: '专题突破', isRest: true,
         tasks: [
-          { id: '2026-12-13-1', tag: 'web', tagLabel: 'Web', dur: '35m', title: '过 Web学习第1章 + 装好 Burp / CyberChef / Wireshark', desc: '把抓包改包和 F12 基本流程跑通一遍。' },
-          { id: '2026-12-13-2', tag: 'web', tagLabel: '博客', dur: '20m', title: '写博客', desc: '今晚 24:00 长城杯报名截止。' },
-          { id: '2026-12-13-3', tag: 'lin', tagLabel: '线代·起步②', dur: '50m', title: '行列式性质化上三角 + 矩阵不可逆求参（独立算通 4 题）', desc: '刷矩阵与线性方程组 15 题（含逐题精讲稿），完成后自由休息。', res: ['lin_1124'] }
+          { id: '2026-12-13-1', tag: 'math', tagLabel: '错题回炉', dur: '45m', title: '打开刷题台「错题本」清空本周错题', desc: '复盘每一道标错题目的卡点，完成后下午自由休息。', res: ['demo_math'] }
         ]
       },
       {
-        date: '2026-12-14', weekday: '周一', stage: 'stage2', stageName: '长城杯',
+        date: '2026-12-14', weekday: '周一', stage: 'stage2', stageName: '专题突破',
         tasks: [
-          { id: '2026-12-14-1', tag: 'math', tagLabel: '高数·求导②', dur: '80m', title: '参数方程求导 + 切线方程 + 高阶导数（独立算通 5 题）', desc: '刷连续与导数练习 2（配答案），JNU 高频计算题。', res: ['gs_cd2'] },
-          { id: '2026-12-14-2', tag: 'misc', tagLabel: 'Misc', dur: '40m', title: '刷 2 道编码与古典密码题（CyberChef）', desc: '熟悉 Base 全家桶、URL、凯撒、栅栏、摩斯识别。' }
+          { id: '2026-12-14-1', tag: 'misc', tagLabel: 'Misc·实践', dur: '50m', title: '完成 2 道编码识别与本地 Docker 靶场演练', desc: '使用 CyberChef 练习套娃解码，检查本地容器端口绑定 127.0.0.1。', ctf: ['ctf_cyberchef', 'ctf_vulhub'] },
+          { id: '2026-12-14-2', tag: 'math', tagLabel: '高数·级数', dur: '60m', title: '幂级数收敛域与逐项求导/积分求和函数', desc: '牢记必检左右端点敛散性，重做大题 2 巩固步骤。', res: ['demo_math'] }
         ]
       },
       {
-        date: '2026-12-15', weekday: '周二', stage: 'stage2', stageName: '长城杯',
+        date: '2026-12-15', weekday: '周二', stage: 'stage3', stageName: '实战模拟',
         tasks: [
-          { id: '2026-12-15-1', tag: 'math', tagLabel: '高数·应用', dur: '80m', title: '导数应用：单调/极值/凹凸拐点/三类渐近线（独立算通 4 题）', desc: '看知识总结第 3-4 页 + 微分中值定理和导数应用习题（配详细讲义答案）。', res: ['gs_mvt', 'gs_summary'] },
-          { id: '2026-12-15-2', tag: 'misc', tagLabel: 'Misc', dur: '45m', title: '图片与压缩包隐写入门（改宽高 / 文件尾 / binwalk / zip伪加密）', desc: '合并练 010Editor 看头尾、binwalk 分离与修改 zip 伪加密标记位。' }
+          { id: '2026-12-15-1', tag: 'c', tagLabel: 'C语言·文件', dur: '60m', title: '文件读写模式（r/w/a）与结构体排序模板', desc: '复习 fopen 判空、fscanf 循环条件与 fclose 收尾规范。', res: ['demo_c'] },
+          { id: '2026-12-15-2', tag: 'lin', tagLabel: '线代·特征值', dur: '60m', title: '实对称矩阵特征值与正交对角化流程', desc: '算完特征值立刻用迹与行列式双验算。', res: ['demo_lin'] }
         ]
       },
       {
-        date: '2026-12-16', weekday: '周三', stage: 'stage2', stageName: '长城杯',
+        date: '2026-12-16', weekday: '周三', stage: 'stage3', stageName: '实战模拟',
         tasks: [
-          { id: '2026-12-16-1', tag: 'lin', tagLabel: '线代·核心功', dur: '80m', title: '初等行变换（阶梯形/行最简形）+ 求矩阵秩与逆矩阵（算通 5 题）', desc: '零基础最关键基本功！对照 15 题精讲稿第 1-8 题，专治正负号失误。', res: ['lin_1124'] },
-          { id: '2026-12-16-2', tag: 'web', tagLabel: 'Web', dur: '40m', title: '速读 Web学习第2章 PHP 基础 + Python requests（跳过 Java）', desc: '看 $_GET/$_POST、弱类型比较、常见函数，做 1 道作业。' }
+          { id: '2026-12-16-1', tag: 'lin', tagLabel: '线代·综合', dur: '60m', title: '线代综合限时小测（选填 + 2 道大题）', desc: '在互动刷题台重刷整套示例卷并检查解题速度。', res: ['demo_lin'] },
+          { id: '2026-12-16-2', tag: 'web', tagLabel: '安全·复盘', dur: '40m', title: '整理 6 章 Web 安全笔记与防御清单', desc: '回顾参数化查询、白名单校验与最小权限原则。', ctf: ['ctf_nss'] }
         ]
       },
       {
-        date: '2026-12-17', weekday: '周四', stage: 'stage2', stageName: '长城杯', blogId: 'b2',
+        date: '2026-12-17', weekday: '周四', stage: 'stage3', stageName: '实战模拟', isExam: true,
         tasks: [
-          { id: '2026-12-17-1', tag: 'math', tagLabel: '高数·积分①', dur: '80m', title: '不定积分（一）：背基本积分表 + 第一类换元凑微分（独立算通 6 题）', desc: '刷不定积分专题练习前段（纯习题版，算完直接对结果求导反验）。', res: ['gs_indef'] },
-          { id: '2026-12-17-2', tag: 'web', tagLabel: 'Web', dur: '35m', title: '复盘 Web学习第3章 SQL 注入 + 跑通 1 道联合/报错注入作业', desc: '过一遍 order by、union select、报错注入与 sqlmap 基础命令。' },
-          { id: '2026-12-17-3', tag: 'web', tagLabel: '博客', dur: '20m', title: '写博客', desc: '对应第 2 周博客。' }
+          { id: '2026-12-17-1', tag: 'math', tagLabel: '高数·模考', dur: '75m', title: '高数全流程限时演练 + 对照折叠答案自批', desc: '配合专注计时器模拟真实考场时间分配。', res: ['demo_math', 'demo_sol'] }
         ]
       },
       {
-        date: '2026-12-18', weekday: '周五', stage: 'stage2', stageName: '长城杯',
+        date: '2026-12-18', weekday: '周五', stage: 'stage4', stageName: '考前冲刺',
         tasks: [
-          { id: '2026-12-18-1', tag: 'math', tagLabel: '高数·积分②', dur: '75m', title: '不定积分（二）：凑微分巩固 + 第二类换元（根式/三角，算通 5 题）', desc: '刷不定积分练习题中段，打牢积分底盘。', res: ['gs_indef'] },
-          { id: '2026-12-18-2', tag: 'lin', tagLabel: '线代·选填', dur: '50m', title: '伴随矩阵 A*、初等矩阵与矩阵秩高频性质（独立算通 5 题）', desc: 'JNU 选填高频送分点（见 15 题精讲稿第 4-6 题与线代期中卷）。', res: ['lin_1124', 'lin_mid'] }
+          { id: '2026-12-18-1', tag: 'c', tagLabel: 'C语言·冲刺', dur: '55m', title: 'C 语言高频坑点二刷与随机 15 题速测', desc: '重点查漏 sizeof/strlen、短路与数组边界。', res: ['demo_c'] },
+          { id: '2026-12-18-2', tag: 'eng', tagLabel: '英语·冲刺', dur: '35m', title: '速览阅读技巧与写作万能模板', desc: '保持语感，不背生僻词。', res: ['demo_eng'] }
         ]
       },
       {
-        date: '2026-12-19', weekday: '周六', stage: 'stage2', stageName: '长城杯', blogId: 'b3',
+        date: '2026-12-19', weekday: '周六', stage: 'stage4', stageName: '考前冲刺', isRest: true,
         tasks: [
-          { id: '2026-12-19-1', tag: 'lin', tagLabel: '线代·方程组①', dur: '75m', title: '线性方程组基础：行最简形求齐次基础解系 + 非齐次通解（算通 4 题）', desc: '先学方程组再学向量组！刷向量与线性方程组练习题（配答案）及精讲稿 10-11 题。', res: ['lin_veceq', 'lin_1124'] },
-          { id: '2026-12-19-2', tag: 'web', tagLabel: 'Web', dur: '35m', title: '学 Web学习第4章《文件包含+文件上传》+ 跑通 1–2 道作业', desc: '掌握 php://filter 伪协议读源码 + 前端/MIME/.htaccess 上传绕过。' },
-          { id: '2026-12-19-3', tag: 'web', tagLabel: '博客', dur: '20m', title: '写博客', desc: '对应第 2 周博客。' }
+          { id: '2026-12-19-1', tag: 'math', tagLabel: '考前保温', dur: '40m', title: '快速翻阅全部 4 篇速通讲义公式卡 + 导出 JSON 备份', desc: '只看错题与公式总表，早睡保持精力。', res: ['demo_sol'] }
         ]
       },
       {
-        date: '2026-12-20', weekday: '周日', stage: 'stage2', stageName: '长城杯', isRest: true,
+        date: '2026-12-20', weekday: '周日', stage: 'stage4', stageName: '考前冲刺', isExam: true,
         tasks: [
-          { id: '2026-12-20-1', tag: 'math', tagLabel: '高数·回炉', dur: '60m', title: '前两周高数卡壳题小回炉：合书重算 5 道最易错极限/求导/不定积分', desc: '把前两周地基夯实，防学后面忘前面。', res: ['gs_limit', 'gs_indef'] },
-          { id: '2026-12-20-2', tag: 'comp', tagLabel: '准备', dur: '15m', title: '浏览网安法规选择题 + 确认「资料与真题」面板试卷可用（其余时间纯休息）', desc: '四科真题已全部收进页面内置阅览器，无遗漏则下午晚上彻底放松。' }
-        ]
-      },
-      {
-        date: '2026-12-21', weekday: '周一', stage: 'stage2', stageName: '长城杯',
-        tasks: [
-          { id: '2026-12-21-1', tag: 'math', tagLabel: '高数·积分③', dur: '80m', title: '不定积分（三）：分部积分（“反对幂指三”）+ 简单有理分式（算通 5 题）', desc: '刷完不定积分练习题后半，确保基本积分不再卡壳。', res: ['gs_indef'] },
-          { id: '2026-12-21-2', tag: 'misc', tagLabel: 'Misc', dur: '45m', title: 'Wireshark 流量分析入门（过滤 http / 追踪流 / 导出对象）', desc: '找 1 道简单 pcapng 流量题提取 flag。' }
-        ]
-      },
-      {
-        date: '2026-12-22', weekday: '周二', stage: 'stage2', stageName: '长城杯', blogId: 'b4',
-        tasks: [
-          { id: '2026-12-22-1', tag: 'math', tagLabel: '高数·定积分①', dur: '80m', title: '定积分（一）：牛顿-莱布尼茨 + 奇偶对称区间 + 变限积分求导（算通 5 题）', desc: '刷定积分练习题前半（JNU 选填+计算高频）。', res: ['gs_def'] },
-          { id: '2026-12-22-2', tag: 'web', tagLabel: 'Web', dur: '35m', title: '学 Web学习第5章《php rce》+ 跑通 1 道命令执行绕过作业', desc: '熟悉 system/eval 与空格($IFS)、引号、关键词绕过。' },
-          { id: '2026-12-22-3', tag: 'web', tagLabel: '博客', dur: '20m', title: '写博客', desc: '对应第 3 周博客。' }
-        ]
-      },
-      {
-        date: '2026-12-23', weekday: '周三', stage: 'stage2', stageName: '长城杯',
-        tasks: [
-          { id: '2026-12-23-1', tag: 'lin', tagLabel: '线代·大题①', dur: '80m', title: '含参 λ 线性方程组讨论解的情况 + 求通解（独立写通 4 题）', desc: 'JNU 12 分必考大题①！精讲稿第 12-14 题 + 向量方程组练习题逐行写清讨论条件。', res: ['lin_1124', 'lin_veceq'] },
-          { id: '2026-12-23-2', tag: 'web', tagLabel: 'Web', dur: '40m', title: '入门 Web学习第6章 PHP 反序列化', desc: '认识 __wakeup/__destruct/__toString，复杂 POP 链先跳过。' }
-        ]
-      },
-      {
-        date: '2026-12-24', weekday: '周四', stage: 'stage2', stageName: '长城杯',
-        tasks: [
-          { id: '2026-12-24-1', tag: 'lin', tagLabel: '线代·大题②', dur: '75m', title: '向量组秩 + 极大线性无关组 + 线性表示（独立写通 4 题）', desc: 'JNU 12 分必考大题②！学完方程组再学向量组，本质全是行变换。', res: ['lin_veceq'] },
-          { id: '2026-12-24-2', tag: 'math', tagLabel: '高数·定积分②', dur: '60m', title: '反常积分敛散性 + 平面图形面积公式上手（独立算通 4 题）', desc: '刷定积分练习题后半，为明天 10 分旋转体大题铺路。', res: ['gs_def'] }
-        ]
-      },
-      {
-        date: '2026-12-25', weekday: '周五', stage: 'stage2', stageName: '长城杯',
-        tasks: [
-          { id: '2026-12-25-1', tag: 'math', tagLabel: '高数·大题①', dur: '80m', title: '旋转体体积与最值（10 分大题算通 3 题）+ 常数项级数比值法破冰', desc: '攻下 JNU 第 15 题 10 分固定大题，同时提前给无穷级数开个头。', res: ['gs_def', 'gs_2023A'] },
-          { id: '2026-12-25-2', tag: 'comp', tagLabel: '联调', dur: '50m', title: '和队友开麦过往届初赛题 + 确认分工文档', desc: '定好语音频道与选题登记表，避免撞题。' }
-        ]
-      },
-      {
-        date: '2026-12-26', weekday: '周六', stage: 'stage2', stageName: '长城杯',
-        tasks: [
-          { id: '2026-12-26-1', tag: 'math', tagLabel: '保手感', dur: '30m', title: '翻一遍高数/线代已学公式与错题，不碰新题', desc: '只翻极限公式表与第三章梳理保手感不断线，把精力留给明天比赛。', res: ['gs_limit', 'gs_summary'] },
-          { id: '2026-12-26-2', tag: 'comp', tagLabel: '准备', dur: '30m', title: '测试录屏软件 + 整理速查小抄与 WriteUp 模板，23:00 早睡', desc: '检查磁盘剩余空间，确保常用工具正常运行。' }
-        ]
-      },
-      {
-        date: '2026-12-27', weekday: '周日', stage: 'stage2', stageName: '长城杯', isExam: true, blogId: 'b5',
-        tasks: [
-          { id: '2026-12-27-1', tag: 'comp', tagLabel: '比赛', dur: '全天', title: '参加第20届国赛暨第4届长城杯线上初赛', desc: '先拿 Web/Misc 签到与基础题，边做边截步骤图。' },
-          { id: '2026-12-27-2', tag: 'web', tagLabel: '博客', dur: '赛后', title: '写博客', desc: '赛后按时提交官方 WriteUp，完成后彻底休息。' }
-        ]
-      },
-      {
-        date: '2026-12-28', weekday: '周一', stage: 'stage3', stageName: '期末周', isRest: true,
-        tasks: [
-          { id: '2026-12-28-1', tag: 'lin', tagLabel: '赛后轻切换', dur: '55m', title: '基与过渡矩阵（JNU 22/24/25 连考 4-5 分，算通 3 题）', desc: '直接刷「基/特征值/相似」第 1 节基变换原题（附答案）+ 看 24/25 真题，下午晚上纯休息。', res: ['lin_sim', 'lin_2024A'] }
-        ]
-      },
-      {
-        date: '2026-12-29', weekday: '周二', stage: 'stage3', stageName: '期末周',
-        tasks: [
-          { id: '2026-12-29-1', tag: 'math', tagLabel: '高数·级数①', dur: '85m', title: '无穷级数（一）：正项级数与交错级数敛散性判别（独立练 8 题）', desc: 'JNU 高数I(1)不考微分方程，改考级数（占 14-20 分）！熟记比值/比较/莱布尼茨/绝对条件收敛。', res: ['gs_2024B'] },
-          { id: '2026-12-29-2', tag: 'lin', tagLabel: '线代·台阶①', dur: '75m', title: '特征值与特征向量专练：手算 3 阶特征多项式 + 解 (λE-A)x=0（4 题）', desc: '零基础必补台阶！刷线性变换与矩阵相似习题前半，练熟因式分解与基础解系。', res: ['lin_sim'] }
-        ]
-      },
-      {
-        date: '2026-12-30', weekday: '周三', stage: 'stage3', stageName: '期末周',
-        tasks: [
-          { id: '2026-12-30-1', tag: 'math', tagLabel: '高数·级数②', dur: '85m', title: '无穷级数（二）：幂级数收敛半径、端点判别与收敛域（独立算通 6 题）', desc: '先把第 16 题前半步练到零失误，别漏检验左右端点。', res: ['gs_2024B'] },
-          { id: '2026-12-30-2', tag: 'lin', tagLabel: '线代·台阶②', dur: '75m', title: '施密特正交化 + 单位化 + 实对称矩阵正交性质（独立手算 3 题）', desc: '把大题里最容易算错的分数/根号正交化拆出来单独过关！', res: ['lin_sim'] }
-        ]
-      },
-      {
-        date: '2026-12-31', weekday: '周四', stage: 'stage3', stageName: '期末周',
-        tasks: [
-          { id: '2026-12-31-1', tag: 'math', tagLabel: '高数·大题②', dur: '85m', title: '无穷级数（三）：幂级数逐项求导/积分求和函数（10 分必考大题！）', desc: 'JNU 第 16 题固定大题！合书独立算通 4 道标准求和函数大题。', res: ['gs_2024B'] },
-          { id: '2026-12-31-2', tag: 'lin', tagLabel: '线代·大题③', dur: '80m', title: '相似对角化、求正交矩阵 P 与求 A^n（12 分大题手算 2 题）', desc: '有了前两天台阶直接串起来！刷线性变换与矩阵相似习题后半，晚上开心跨年。', res: ['lin_sim', 'lin_2025B'] }
-        ]
-      },
-      {
-        date: '2027-01-01', weekday: '周五', stage: 'stage3', stageName: '期末周', isRest: true,
-        tasks: [
-          { id: '2027-01-01-1', tag: 'lin', tagLabel: '线代·二次型', dur: '75m', title: '二次型与正定矩阵（化标准形 + 顺序主子式 + 正定证明，占 12 分！）', desc: '元旦上午休息，下午只刷线代二次型练习 1207（JNU 24/25 连考），晚上自由放松。', res: ['lin_quad'] }
-        ]
-      },
-      {
-        date: '2027-01-02', weekday: '周六', stage: 'stage3', stageName: '期末周',
-        tasks: [
-          { id: '2027-01-02-1', tag: 'math', tagLabel: '高数·证明+纸', dur: '65m', title: '罗尔/拉格朗日辅助函数 5 个固定模板（3 题）+ 整理 1 页高数公式纸', desc: '看第三章梳理里的罗尔/柯西构造套路，并把积分/泰勒/级数常用公式收成一页纸。', res: ['gs_summary', 'gs_mvt'] },
-          { id: '2027-01-02-2', tag: 'math', tagLabel: '高数真题1', dur: '100m', title: '刷 JNU《2022级高等数学I(1)》真题卷1（摸底估分）', desc: '先死保 4 道 7 分计算题(28分)与 15/16 大题(20分)，点右上角可一键切答案自批。', res: ['gs_2022'] }
-        ]
-      },
-      {
-        date: '2027-01-03', weekday: '周日', stage: 'stage3', stageName: '期末周', blogId: 'b6',
-        tasks: [
-          { id: '2027-01-03-1', tag: 'lin', tagLabel: '线代真题1', dur: '95m', title: '完整刷 JNU《2023秋线性代数1A》真题卷1', desc: '重点盯 3 道 12 分大题（方程组、向量组、正交相似）步骤完整，可一键切答案。', res: ['lin_2023A'] },
-          { id: '2027-01-03-2', tag: 'c', tagLabel: 'C语言①', dur: '45m', title: 'JNU 选填高频坑：sizeof/strlen、scanf、static/全局同名、数组指针', desc: '重点梳理 C 语言高频语法与指针陷阱，配合期中/期末真题查漏补缺。', res: ['c_1124', 'c_1126_all', 'c_1122_extra', 'c_2026mid'] },
-          { id: '2027-01-03-3', tag: 'web', tagLabel: '博客', dur: '30m', title: '写博客', desc: '对应第 4 周博客。' }
-        ]
-      },
-      {
-        date: '2027-01-04', weekday: '周一', stage: 'stage3', stageName: '期末周',
-        tasks: [
-          { id: '2027-01-04-1', tag: 'math', tagLabel: '高数回炉', dur: '75m', title: '重做高数卷1错题（按极限/积分/级数分类堵漏）', desc: '每类错题合书独立补算 2 道同类题，绝不只看答案。', res: ['gs_2022'] },
-          { id: '2027-01-04-2', tag: 'math', tagLabel: '高数真题2', dur: '95m', title: '13:30 严格限时刷 JNU《2023级高等数学I(1)A》真题卷2', desc: '按考试时间模拟，目标选填+计算+15/16 大题稳在 65–70+。', res: ['gs_2023A'] }
-        ]
-      },
-      {
-        date: '2027-01-05', weekday: '周二', stage: 'stage3', stageName: '期末周',
-        tasks: [
-          { id: '2027-01-05-1', tag: 'lin', tagLabel: '线代回炉', dur: '70m', title: '重做线代卷1错题（死守 3 道大题 + 过渡矩阵 + 正定证明）', desc: '专治行变换正负号与正交化算错，合书重算 3 道核心大题。', res: ['lin_2023A'] },
-          { id: '2027-01-05-2', tag: 'lin', tagLabel: '线代真题2', dur: '95m', title: '13:30 严格限时刷 JNU《2024级线性代数I(A)》真题卷2', desc: '对照标准答案评分细则逐行核对步骤分。', res: ['lin_2024A'] }
-        ]
-      },
-      {
-        date: '2027-01-06', weekday: '周三', stage: 'stage3', stageName: '期末周', isRest: true, blogId: 'b7',
-        tasks: [
-          { id: '2027-01-06-1', tag: 'math', tagLabel: '卷2回炉', dur: '40m', title: '高数卷2错题轻量回炉：挑 4 道最易丢分计算/级数题合书重算', desc: '稳固卷2纠错成果，不做新套卷。', res: ['gs_2023A'] },
-          { id: '2027-01-06-2', tag: 'lin', tagLabel: '卷2回炉', dur: '30m', title: '线代卷2错题轻量回炉：重算 2 道行变换/正交化卡壳大题', desc: '查漏补缺后直接过 C 文件读写。', res: ['lin_2024A'] },
-          { id: '2027-01-06-3', tag: 'c', tagLabel: 'C语言②', dur: '45m', title: 'JNU 必考重点：文件读写（fopen/fseek/fgets/rewind）+ 结构体 + 避坑清单', desc: '结合真题专项梳理文件读写（fopen/fseek/fgets/rewind）与结构体排序，总结 1 页避坑清单。', res: ['c_tutor_1', 'c_paper'] },
-          { id: '2027-01-06-4', tag: 'web', tagLabel: '博客', dur: '25m', title: '写博客', desc: '对应第 5 周博客，完成后下午/晚上彻底休息。' }
-        ]
-      },
-      {
-        date: '2027-01-07', weekday: '周四', stage: 'stage3', stageName: '期末周',
-        tasks: [
-          { id: '2027-01-07-1', tag: 'math', tagLabel: '高数真题3', dur: '105m', title: '13:30 限时刷 JNU《2024级高数I(1)A》最新真题 + 逐题自批订正', desc: '按正式考场节奏做完并一键切评分标准估分，确认基础+中档题稳在 65–70+。', res: ['gs_2024A'] },
-          { id: '2027-01-07-2', tag: 'c', tagLabel: 'C真题1', dur: '60m', title: '刷 JNU《2020-2021 C期末A卷》（重点练读程序 20 分 + 程序填空 30 分）', desc: '错题补进 1 页 C 语言避坑清单。', res: ['c_2020A'] }
-        ]
-      },
-      {
-        date: '2027-01-08', weekday: '周五', stage: 'stage3', stageName: '期末周',
-        tasks: [
-          { id: '2027-01-08-1', tag: 'lin', tagLabel: '线代真题3', dur: '105m', title: '13:30 限时刷 JNU《2025秋线性代数1A》最新真题 + 核对步骤分', desc: '去年最新真题模拟实战，重点核对 A^n 与正定证明步骤零失误。', res: ['lin_2025A'] },
-          { id: '2027-01-08-2', tag: 'eng', tagLabel: '英语模拟', dur: '55m', title: '刷 JNU-EXAM《2025大学英语水平考试模拟卷》（含听力 mp3）', desc: '题型同四级（听力35%+阅读45%），顺一遍节奏即可稳过。', res: ['eng_2025', 'eng_mp3'] }
-        ]
-      },
-      {
-        date: '2027-01-09', weekday: '周六', stage: 'stage3', stageName: '期末周',
-        tasks: [
-          { id: '2027-01-09-1', tag: 'c', tagLabel: 'C真题2', dur: '65m', title: '刷 JNU《2022-12 C期末A卷》+ 通读 C 避坑清单', desc: '重点扫一遍文件读写、结构体排序和手写编程规范。', res: ['c_2022A'] },
-          { id: '2027-01-09-2', tag: 'math', tagLabel: '高数保温', dur: '65m', title: '高数核心大题保温：积分计算、旋转体体积、幂级数和函数各算通 2 题', desc: '考前防手生，合书独立算通。', res: ['gs_2024A', 'gs_2024B'] },
-          { id: '2027-01-09-3', tag: 'lin', tagLabel: '线代保温', dur: '40m', title: '线代核心大题保温：含参方程组、向量组秩、正交对角化各过 1 题', desc: '把最稳的拿分套路再走一遍。', res: ['lin_2024A', 'lin_2025A'] }
-        ]
-      },
-      {
-        date: '2027-01-10', weekday: '周日', stage: 'stage3', stageName: '期末周',
-        tasks: [
-          { id: '2027-01-10-1', tag: 'eng', tagLabel: '英+C收官', dur: '30m', title: '翻一遍 JNU-EXAM《优秀作文》模板 + C 避坑清单', desc: '提前在教务系统确认明天上下午跨楼考试路线。', res: ['eng_essays', 'c_2022A'] },
-          { id: '2027-01-10-2', tag: 'math', tagLabel: '高数复盘', dur: '60m', title: '通览高数终极公式纸 + 3 套高数真题错题本（重算 3 道易错计算）', desc: '只看错题和公式，绝不做生僻难题。', res: ['gs_summary', 'gs_2024A'] },
-          { id: '2027-01-10-3', tag: 'lin', tagLabel: '线代复盘', dur: '40m', title: '过一遍线代 3 套错题本与正定证明模板，22:30 装好证件早睡', desc: '养足精神迎战明天两连考。', res: ['lin_quad', 'lin_2025A'] }
-        ]
-      },
-      {
-        date: '2027-01-11', weekday: '周一', stage: 'stage4', stageName: '考试三天', isExam: true,
-        tasks: [
-          { id: '2027-01-11-1', tag: 'eng', tagLabel: '考试①', dur: '09:00–11:00', title: '通用英语期末考', desc: '带好耳机和 2B 铅笔，考完吃午饭小憩 30 分钟。' },
-          { id: '2027-01-11-2', tag: 'c', tagLabel: '考试②', dur: '13:30–15:30', title: 'C语言程序设计期末考（上下午连考）', desc: '注意上下午跨教学楼赶场，程序填空与手写代码注意缩进规范。' },
-          { id: '2027-01-11-3', tag: 'math', tagLabel: '高数终审', dur: '75m', title: '晚饭后只看高数终极公式纸 + 3 套真题错题（重点盯积分与幂级数），23:00 睡', desc: '绝不做新题，保住明天的清醒度就是多拿 10 分。', res: ['gs_summary', 'gs_2024A'] }
-        ]
-      },
-      {
-        date: '2027-01-12', weekday: '周二', stage: 'stage4', stageName: '考试三天', isExam: true,
-        tasks: [
-          { id: '2027-01-12-1', tag: 'math', tagLabel: '考试', dur: '13:30–15:30', title: '高等数学Ⅰ(1) 期末考', desc: '先写会做的基础选填、4 道 7 分计算题与 15/16 大题拿满步骤分，证明难题果断跳过。' },
-          { id: '2027-01-12-2', tag: 'lin', tagLabel: '线代终审', dur: '75m', title: '晚饭后过线代 3 套错题 + 3 道固定大题套路 + 过渡矩阵/正定证明，23:00 睡', desc: '明天下午考，上午还能再轻松翻半小时公式。', res: ['lin_2025A', 'lin_quad'] }
-        ]
-      },
-      {
-        date: '2027-01-13', weekday: '周三', stage: 'stage4', stageName: '考试三天', isExam: true,
-        tasks: [
-          { id: '2027-01-13-1', tag: 'lin', tagLabel: '最后一考', dur: '13:30–15:30', title: '线性代数Ⅰ期末考 · 考完直接放寒假！', desc: '初等行变换慢一点、正负号验算一遍、写清过程分，15:30 交卷寒假快乐！' }
+          { id: '2026-12-20-1', tag: 'lin', tagLabel: '考试日', dur: '全天', title: '期末考试周启动 · 稳扎稳打拿满步骤分', desc: '带齐证件文具，大题按步骤写清公式与验算结果。', res: ['demo_lin'] }
         ]
       }
     ];
-
-    function tagSemanticClass(tag) {
-      if (tag === 'web') return 'sem-web';
-      if (tag === 'misc' || tag === 'comp' || tag === 'c') return 'sem-tech';
-      if (tag === 'rest') return 'sem-rest';
-      return 'sem-study';
-    }
 
     const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
     const VALID_TASK_IDS = new Set(DAYS.flatMap(d => d.tasks.map(t => t.id)));
@@ -1940,7 +1867,7 @@
     const VALID_DATES = new Set(DAYS.map(d => d.date));
 
     function escapeHtml(str) {
-      return String(str ?? '')
+      return String(str == null ? '' : str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1948,18 +1875,25 @@
         .replace(/'/g, '&#39;');
     }
 
+    function tagSemanticClass(tag) {
+      if (tag === 'math' || tag === 'lin' || tag === 'cet' || tag === 'eng') return 'sem-study';
+      if (tag === 'web' || tag === 'misc') return 'sem-web';
+      if (tag === 'c' || tag === 'comp') return 'sem-tech';
+      return 'sem-rest';
+    }
+
     function isPlainObject(v) {
       return v !== null && typeof v === 'object' && !Array.isArray(v);
     }
 
     function createEmptyState() {
-      return { checkedTasks: {}, checkedBlogs: {}, blogUrls: {}, checkedClub: {}, notes: {} };
+      return { checkedTasks: {}, checkedClub: {}, notes: {} };
     }
 
     function sanitizeState(raw, strict = false) {
       if (!isPlainObject(raw)) return strict ? null : createEmptyState();
       const out = createEmptyState();
-      const expectedKeys = ['checkedTasks', 'checkedBlogs', 'blogUrls', 'checkedClub', 'notes'];
+      const expectedKeys = ['checkedTasks', 'checkedClub', 'notes'];
       if (strict) {
         const hasAnyExpected = expectedKeys.some(k => Object.prototype.hasOwnProperty.call(raw, k));
         if (!hasAnyExpected) return null;
@@ -2005,115 +1939,6 @@
     let activePdfRes = null;
     let activePdfIsAns = false;
 
-    const IS_CLOUD_HOST = false; // 开源模板默认开箱即用（本地 localStorage 保存）；如需 Cloudflare KV 云同步，参考 _worker.example.js
-    let authTokenB64 = null;
-    let isEditUnlocked = !IS_CLOUD_HOST;
-    let unlockPurpose = 'exam'; // 'exam' | 'edit'
-    let cloudSaveTimer = null;
-    let cloudHasData = false;
-
-    function updateAuthUI(syncLabel) {
-      document.body.classList.toggle('is-readonly', IS_CLOUD_HOST && !isEditUnlocked);
-      const btn = document.getElementById('auth-status-btn');
-      const noteEl = document.getElementById('daily-note');
-      if (btn) {
-        if (!IS_CLOUD_HOST) {
-          btn.style.display = 'none';
-        } else if (isEditUnlocked) {
-          btn.className = 'btn btn-ans';
-          btn.onclick = () => openExamVault();
-          btn.innerHTML = `<i class="ti ti-cloud-check"></i><span id="auth-status-text">${escapeHtml(syncLabel || '云端已同步')}</span>`;
-        } else {
-          btn.className = 'btn btn-primary';
-          btn.onclick = () => openUnlockForEdit();
-          btn.innerHTML = '<i class="ti ti-lock"></i><span id="auth-status-text">只读模式</span>';
-        }
-      }
-      if (noteEl) {
-        const ro = IS_CLOUD_HOST && !isEditUnlocked;
-        noteEl.readOnly = ro;
-        noteEl.placeholder = ro ? '输入口令解锁后可查看和编辑随手记' : '记录错题、Payload 或今日进度';
-      }
-    }
-
-    function requireEditAuth() {
-      if (!IS_CLOUD_HOST || isEditUnlocked) return true;
-      showToast('访客只读模式，请输入口令解锁');
-      openUnlockForEdit();
-      return false;
-    }
-
-    function handleImportClick() {
-      if (!requireEditAuth()) return;
-      document.getElementById('import-file').click();
-    }
-
-    function hasAnyStateData(s) {
-      if (!s) return false;
-      return Object.values(s.checkedTasks || {}).some(Boolean)
-        || Object.values(s.checkedBlogs || {}).some(Boolean)
-        || Object.values(s.checkedClub || {}).some(Boolean)
-        || Object.values(s.blogUrls || {}).some(v => v && v.trim())
-        || Object.values(s.notes || {}).some(v => v && v.trim());
-    }
-
-    function scheduleCloudSave(immediate = false) {
-      if (!IS_CLOUD_HOST || !isEditUnlocked || !authTokenB64) return;
-      updateAuthUI('同步中...');
-      clearTimeout(cloudSaveTimer);
-      const doPush = async () => {
-        try {
-          const resp = await fetch('/api/state', {
-            method: 'PUT',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': 'Bearer ' + authTokenB64
-            },
-            body: JSON.stringify(state)
-          });
-          if (resp.status === 401) {
-            await lockExamVault(true);
-            showToast('鉴权失效，请重新输入口令');
-            return;
-          }
-          if (!resp.ok) throw new Error('HTTP ' + resp.status);
-          cloudHasData = true;
-          updateAuthUI('云端已同步');
-        } catch (e) {
-          updateAuthUI('同步失败');
-          showToast('云端同步失败，已暂存本机');
-        }
-      };
-      if (immediate) doPush();
-      else cloudSaveTimer = setTimeout(doPush, 600);
-    }
-
-    async function pullCloudState() {
-      if (!IS_CLOUD_HOST) return;
-      try {
-        const headers = authTokenB64 ? { 'Authorization': 'Bearer ' + authTokenB64 } : {};
-        const resp = await fetch('/api/state', { headers, cache: 'no-store' });
-        if (!resp.ok) return;
-        const data = await resp.json();
-        if (!data || !data.ok) return;
-        cloudHasData = !!data.updatedAt;
-
-        if (data.updatedAt && data.state) {
-          state = sanitizeState(data.state, false);
-          if (isEditUnlocked) saveState();
-          renderAll();
-        } else if (!data.updatedAt && isEditUnlocked && hasAnyStateData(state)) {
-          // 首次开启云同步：将已有本机打卡自动迁移到 Cloudflare KV
-          scheduleCloudSave(true);
-        } else if (!isEditUnlocked) {
-          // 访客态不显示本机残留的私密随手记
-          state = sanitizeState(data.state || {}, false);
-          renderAll();
-        }
-        if (isEditUnlocked) updateAuthUI('云端已同步');
-      } catch (e) {}
-    }
-
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -2135,7 +1960,7 @@
       const idx = DAYS.findIndex(d => d.date === today);
       if (idx !== -1) return idx;
       if (today < DAYS[0].date) return 0;
-      return DAYS.length - 1;
+      return 0;
     }
 
     let selectedIdx = getInitialSelectedIdx();
@@ -2199,6 +2024,20 @@
       return r ? `约 ${h}h ${r}m` : `约 ${h}h`;
     }
 
+    function getResourceUrl(relPath) {
+      return FILES_BASE + relPath;
+    }
+
+    function renderCtfChips(ids) {
+      return (ids || []).map(cid => {
+        const c = CTF_MAP[cid];
+        if (!c || !/^https:\/\//i.test(c.url)) return '';
+        const cls = c.kind === 'misc' ? 'misc' : (c.kind === 'tool' ? 'tool' : '');
+        const tip = c.hint ? ` title="${escapeHtml(c.hint)}"` : '';
+        return `<a class="ctf-chip ${cls}" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer"${tip}><span class="ctf-plat">${escapeHtml(c.plat)}</span><span>${escapeHtml(c.name)}</span><i class="ti ti-external-link ti-sm"></i></a>`;
+      }).join('');
+    }
+
     function renderHero() {
       const day = DAYS[selectedIdx];
       const isRealToday = day.date === getRealTodayStr();
@@ -2219,28 +2058,41 @@
       document.getElementById('hero-tasks').innerHTML = day.tasks.map(t => {
         const checked = !!state.checkedTasks[t.id];
         const sem = tagSemanticClass(t.tag);
-        const resHtml = (t.res && t.res.length) ? `
+        const guideId = TASK_GUIDE_MAP[t.id];
+        const guideChip = guideId
+          ? `<a class="ctf-chip guide" href="${getResourceUrl('guides/index.html?id=' + encodeURIComponent(guideId))}"><i class="ti ti-bulb ti-sm"></i><span>今日知识点讲义</span></a>`
+          : '';
+        const resHtml = (guideChip || (t.res && t.res.length)) ? `
           <div class="task-res-row" onclick="event.stopPropagation()">
-            ${t.res.map(rid => {
+            ${guideChip}
+            ${(t.res || []).map(rid => {
               const r = RESOURCE_MAP[rid];
               if (!r) return '';
-              const icon = r.kind === 'audio' ? 'ti-headphones' : 'ti-file-type-pdf';
+              if (QUIZ_PAPER_IDS.has(rid)) {
+                return `<a class="ctf-chip quiz" href="${getResourceUrl('quiz/index.html?paper=' + encodeURIComponent(rid))}"><i class="ti ti-checklist ti-sm"></i><span>互动刷题 · ${escapeHtml(r.short)}</span></a>`;
+              }
               const badge = r.ansFile ? '·含答案' : (r.embeddedAns ? '·附答案' : '');
-              return `<button type="button" class="res-chip ${(r.ansFile || r.embeddedAns) ? 'has-ans' : ''}" onclick="openResource('${r.id}', false)"><i class="ti ${icon} ti-sm"></i>${r.short}${badge}</button>`;
+              return `<button type="button" class="res-chip ${(r.ansFile || r.embeddedAns) ? 'has-ans' : ''}" onclick="openResource('${r.id}', false)"><i class="ti ti-file-text ti-sm"></i>${escapeHtml(r.short)}${badge}</button>`;
             }).join('')}
+          </div>
+        ` : '';
+        const ctfHtml = (t.ctf && t.ctf.length) ? `
+          <div class="task-res-row" onclick="event.stopPropagation()">
+            ${renderCtfChips(t.ctf)}
           </div>
         ` : '';
         return `
           <div class="task-item ${checked ? 'checked' : ''}" onclick="toggleTask('${t.id}')">
             <div class="checkbox">${checked ? '<i class="ti ti-check"></i>' : ''}</div>
             <div class="task-body">
-              <div class="task-title">${t.title}</div>
-              <div class="task-desc">${t.desc}</div>
+              <div class="task-title">${escapeHtml(t.title)}</div>
+              <div class="task-desc">${escapeHtml(t.desc)}</div>
               <div class="task-sub">
-                <span class="sem-tag ${sem}">${t.tagLabel}</span>
-                <span class="dur-text"><i class="ti ti-clock ti-sm"></i>${t.dur}</span>
+                <span class="sem-tag ${sem}">${escapeHtml(t.tagLabel)}</span>
+                <span class="dur-text"><i class="ti ti-clock ti-sm"></i>${escapeHtml(t.dur)}</span>
               </div>
               ${resHtml}
+              ${ctfHtml}
             </div>
           </div>
         `;
@@ -2252,8 +2104,7 @@
         ? `<span class="status-left"><i class="ti ti-check ti-sm"></i>今日已完成</span><span>${doneCount} / ${day.tasks.length}</span>`
         : `<span class="status-left"><i class="ti ti-coffee ti-sm"></i>今日进度</span><span>${doneCount} / ${day.tasks.length}</span>`;
 
-      const noteEl = document.getElementById('daily-note');
-      noteEl.value = (IS_CLOUD_HOST && !isEditUnlocked) ? '' : (state.notes[day.date] || '');
+      document.getElementById('daily-note').value = state.notes[day.date] || '';
       document.getElementById('note-saved-tip').textContent = '';
 
       const prevBtn = document.getElementById('prev-day-btn');
@@ -2284,13 +2135,13 @@
 
       document.getElementById('streak-text').textContent = `${fullDays} / ${DAYS.length} 天`;
       document.getElementById('prog-all-text').textContent = `${doneTasks} / ${totalTasks}`;
-      document.getElementById('prog-all-bar').style.width = `${(doneTasks / totalTasks * 100).toFixed(1)}%`;
+      document.getElementById('prog-all-bar').style.width = `${totalTasks ? (doneTasks / totalTasks * 100).toFixed(1) : 0}%`;
 
       document.getElementById('prog-math-text').textContent = `${doneMath} / ${totalMath}`;
-      document.getElementById('prog-math-bar').style.width = `${(doneMath / totalMath * 100).toFixed(1)}%`;
+      document.getElementById('prog-math-bar').style.width = `${totalMath ? (doneMath / totalMath * 100).toFixed(1) : 0}%`;
 
       document.getElementById('prog-club-text').textContent = `${doneClub} / ${CLUB_MODULES.length}`;
-      document.getElementById('prog-club-bar').style.width = `${(doneClub / CLUB_MODULES.length * 100).toFixed(1)}%`;
+      document.getElementById('prog-club-bar').style.width = `${CLUB_MODULES.length ? (doneClub / CLUB_MODULES.length * 100).toFixed(1) : 0}%`;
     }
 
     function renderTimeline() {
@@ -2313,7 +2164,7 @@
         const isToday = d.date === realToday;
         const flags = [];
         if (isToday) flags.push('今天');
-        if (d.isExam) flags.push('考/赛');
+        if (d.isExam) flags.push('模拟/节点');
         if (d.isRest) flags.push('缓冲');
 
         return `
@@ -2329,7 +2180,7 @@
                 return `
                   <div class="mini-task ${checked ? 'checked' : ''}" onclick="toggleTask('${t.id}')">
                     <div class="checkbox">${checked ? '<i class="ti ti-check"></i>' : ''}</div>
-                    <div class="mini-text"><span class="mini-tag ${sem}">${t.tagLabel}</span>${t.title}</div>
+                    <div class="mini-text"><span class="mini-tag ${sem}">${escapeHtml(t.tagLabel)}</span>${escapeHtml(t.title)}</div>
                   </div>
                 `;
               }).join('')}
@@ -2340,30 +2191,57 @@
     }
 
     function renderClub() {
+      const platEl = document.getElementById('ctf-platforms');
+      if (platEl) {
+        platEl.innerHTML = `
+          <div class="ctf-hub-title"><i class="ti ti-terminal-2"></i>公开 CTF 题库与工具直达</div>
+          <div class="task-res-row" style="margin-top:0">
+            ${CTF_PLATFORMS.map(p => `<a class="ctf-chip tool" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"><span class="ctf-plat">${escapeHtml(p.plat)}</span><span>${escapeHtml(p.name)}</span><i class="ti ti-external-link ti-sm"></i></a>`).join('')}
+          </div>
+        `;
+      }
+
       document.getElementById('club-list').innerHTML = CLUB_MODULES.map(c => {
         const done = !!state.checkedClub[c.id];
+        const guideBtn = c.guide
+          ? `<a class="ctf-chip guide" href="${getResourceUrl('guides/index.html?id=' + encodeURIComponent(c.guide))}"><i class="ti ti-bulb ti-sm"></i><span>本章速通讲义</span></a>`
+          : '';
+        const chips = (guideBtn || (c.ctf && c.ctf.length))
+          ? `<div class="task-res-row" onclick="event.stopPropagation()">${guideBtn}${renderCtfChips(c.ctf)}</div>`
+          : '';
         return `
           <div class="club-item ${done ? 'done' : ''}" onclick="toggleClub('${c.id}')">
             <div class="checkbox">${done ? '<i class="ti ti-check"></i>' : ''}</div>
             <div>
-              <div class="club-title">${c.name}<span class="club-tier">${c.tier}</span></div>
-              <div class="club-tip">${c.tip}</div>
+              <div class="club-title">${escapeHtml(c.name)}<span class="club-tier">${escapeHtml(c.tier)}</span></div>
+              <div class="club-tip">${escapeHtml(c.tip)}</div>
+              ${chips}
             </div>
           </div>
         `;
       }).join('');
-    }
 
-    function getResourceUrl(relPath) {
-      return FILES_BASE + relPath;
+      const miscEl = document.getElementById('ctf-misc-list');
+      if (miscEl) {
+        miscEl.innerHTML = CTF_MISC_TRACKS.map(m => {
+          const guideBtn = m.guide
+            ? `<a class="ctf-chip guide" href="${getResourceUrl('guides/index.html?id=' + encodeURIComponent(m.guide))}"><i class="ti ti-bulb ti-sm"></i><span>本专题讲义</span></a>`
+            : '';
+          return `
+            <div class="ctf-misc-row">
+              <div class="club-title">${escapeHtml(m.title)}</div>
+              <div class="club-tip">${escapeHtml(m.tip)}</div>
+              <div class="task-res-row">${guideBtn}${renderCtfChips(m.ctf)}</div>
+            </div>
+          `;
+        }).join('');
+      }
     }
 
     function renderResources() {
       document.getElementById('res-tab-count').textContent = RESOURCES.length;
       const q = currentResQuery.trim().toLowerCase();
       const filtered = RESOURCES.filter(r => {
-        if (currentResFilter === 'exam' && r.kind !== 'exam') return false;
-        if (currentResFilter === 'tutor' && r.kind !== 'tutor') return false;
         if (['math', 'lin', 'c', 'eng'].includes(currentResFilter) && r.subject !== currentResFilter) return false;
         if (q) {
           const hay = (r.title + ' ' + r.note + ' ' + r.subjectLabel + ' ' + r.short).toLowerCase();
@@ -2374,32 +2252,29 @@
 
       const listEl = document.getElementById('res-list');
       if (!filtered.length) {
-        listEl.innerHTML = `<div style="padding:24px;text-align:center;font-weight:700;color:var(--ink-soft);">没有匹配的资料或试卷</div>`;
+        listEl.innerHTML = `<div style="padding:24px;text-align:center;font-weight:700;color:var(--ink-soft);">没有匹配的示例资料</div>`;
         return;
       }
 
       listEl.innerHTML = filtered.map(r => {
         const sem = tagSemanticClass(r.subject);
-        const kindLabel = r.kind === 'exam' ? '历年真题' : r.kind === 'audio' ? '听力录音' : '学业辅导';
-        const mainUrl = r.extUrl || getResourceUrl(r.file);
-        const actions = r.extUrl
-          ? `<a class="btn btn-primary" href="${escapeHtml(mainUrl)}" target="_blank" rel="noopener noreferrer"><i class="ti ${r.kind === 'audio' ? 'ti-headphones' : 'ti-external-link'} ti-sm"></i>${r.kind === 'audio' ? '播放 / 下载' : '打开真题'}</a>`
-          : `
-            <button class="btn btn-primary" onclick="openResource('${r.id}', false)"><i class="ti ti-eye ti-sm"></i>${r.kind === 'exam' ? '看试卷' : '在线看'}</button>
-            ${r.ansFile ? `<button class="btn btn-ans" onclick="openResource('${r.id}', true)"><i class="ti ti-checklist ti-sm"></i>${escapeHtml(r.ansLabel || '看答案')}</button>` : ''}
-            <a class="btn" href="${escapeHtml(mainUrl)}" download><i class="ti ti-download ti-sm"></i>下载</a>
-          `;
+        const quizBtn = QUIZ_PAPER_IDS.has(r.id)
+          ? `<a class="btn btn-ans" href="${escapeHtml(getResourceUrl('quiz/index.html?paper=' + encodeURIComponent(r.id)))}"><i class="ti ti-checklist ti-sm"></i>互动刷题</a>`
+          : '';
         return `
           <div class="res-row">
             <div class="res-info">
               <div class="res-badges">
-                <span class="sem-tag ${sem}">${r.subjectLabel}</span>
-                <span class="res-kind-tag ${r.kind}">${kindLabel}</span>
+                <span class="sem-tag ${sem}">${escapeHtml(r.subjectLabel)}</span>
+                <span class="res-kind-tag">示例资源</span>
               </div>
-              <div class="res-title">${r.title}</div>
-              <div class="res-note">${r.note}</div>
+              <div class="res-title">${escapeHtml(r.title)}</div>
+              <div class="res-note">${escapeHtml(r.note)}</div>
             </div>
-            <div class="res-actions">${actions}</div>
+            <div class="res-actions">
+              ${quizBtn}
+              <button class="btn btn-primary" onclick="openResource('${r.id}', false)"><i class="ti ti-eye ti-sm"></i>弹窗预览</button>
+            </div>
           </div>
         `;
       }).join('');
@@ -2420,12 +2295,6 @@
     function openResource(id, showAns = false) {
       const r = RESOURCE_MAP[id];
       if (!r) return;
-      if (r.extUrl) {
-        if (/^https:\/\//i.test(r.extUrl)) {
-          window.open(r.extUrl, '_blank', 'noopener,noreferrer');
-        }
-        return;
-      }
       activePdfRes = r;
       activePdfIsAns = !!(showAns && r.ansFile);
       syncPdfModal();
@@ -2437,33 +2306,20 @@
       const r = activePdfRes;
       const isAns = activePdfIsAns && !!r.ansFile;
       const url = getResourceUrl(isAns ? r.ansFile : r.file);
-      const head = document.getElementById('pdf-head');
-      const modeTag = document.getElementById('pdf-mode-tag');
-      const titleEl = document.getElementById('pdf-title');
+      document.getElementById('pdf-head').classList.toggle('is-ans', isAns);
+      document.getElementById('pdf-mode-tag').textContent = isAns ? '参考答案' : '在线预览';
+      document.getElementById('pdf-title').textContent = r.title;
+      document.getElementById('pdf-foot-note').textContent = r.note;
       const flipBtn = document.getElementById('pdf-flip-btn');
-      const flipText = document.getElementById('pdf-flip-text');
-      const openNew = document.getElementById('pdf-open-new');
-      const dlBtn = document.getElementById('pdf-download');
-      const frame = document.getElementById('pdf-frame');
-      const footNote = document.getElementById('pdf-foot-note');
-
-      head.classList.toggle('is-ans', isAns);
-      modeTag.textContent = isAns
-        ? (r.ansLabel || '参考答案')
-        : (r.embeddedAns ? (r.kind === 'exam' ? '原卷·含答案' : '资料·含答案') : (r.kind === 'exam' ? '原卷' : '资料'));
-      titleEl.textContent = r.title;
-      footNote.textContent = r.note;
-
       if (r.ansFile) {
         flipBtn.style.display = 'inline-flex';
-        flipText.textContent = isAns ? '回看原卷/原题' : (r.ansLabel || '看参考答案');
+        document.getElementById('pdf-flip-text').textContent = isAns ? '回看原卷' : '看参考答案';
       } else {
         flipBtn.style.display = 'none';
       }
-
-      openNew.href = url;
-      dlBtn.href = url;
-      frame.src = url;
+      document.getElementById('pdf-open-new').href = url;
+      document.getElementById('pdf-download').href = url;
+      document.getElementById('pdf-frame').src = url;
     }
 
     function togglePdfMode() {
@@ -2488,18 +2344,12 @@
       renderClub();
     }
 
-    function renderTaskViews() {
+    function toggleTask(taskId) {
+      state.checkedTasks[taskId] = !state.checkedTasks[taskId];
+      saveState();
       renderHero();
       renderProgress();
       renderTimeline();
-    }
-
-    function toggleTask(taskId) {
-      if (!requireEditAuth()) return;
-      state.checkedTasks[taskId] = !state.checkedTasks[taskId];
-      saveState();
-      scheduleCloudSave();
-      renderTaskViews();
     }
 
     function jumpToResources() {
@@ -2511,10 +2361,8 @@
     }
 
     function toggleClub(clubId) {
-      if (!requireEditAuth()) return;
       state.checkedClub[clubId] = !state.checkedClub[clubId];
       saveState();
-      scheduleCloudSave();
       renderProgress();
       renderClub();
     }
@@ -2552,32 +2400,23 @@
       renderTimeline();
     }
 
-    document.getElementById('daily-note').addEventListener('click', function () {
-      if (IS_CLOUD_HOST && !isEditUnlocked) requireEditAuth();
-    });
-
     document.getElementById('daily-note').addEventListener('input', function () {
-      if (!requireEditAuth()) {
-        this.value = '';
-        return;
-      }
       const day = DAYS[selectedIdx];
       state.notes[day.date] = this.value;
       saveState();
-      scheduleCloudSave();
       const tip = document.getElementById('note-saved-tip');
       tip.textContent = '已保存';
       clearTimeout(tip._t);
       tip._t = setTimeout(() => tip.textContent = '', 1200);
     });
 
-    // 专注计时器（基于绝对时间戳防后台漂移，含斜纹进度条、数字跳动、状态灯与标签页标题同步）
+    // 防漂移专注计时器
     const DEFAULT_TITLE = document.title;
     let timerSeconds = 25 * 60;
     let timerPresetSeconds = 25 * 60;
     let timerEndAt = null;
     let timerInterval = null;
-    let timerState = 'idle'; // idle | running | paused | done
+    let timerState = 'idle';
     let lastMinStr = '25';
     let lastSecStr = '00';
     let lastKnownToday = getRealTodayStr();
@@ -2626,7 +2465,7 @@
         timerState === 'paused' ? '已暂停' :
         timerState === 'done' ? '本轮完成' : '待机';
 
-      document.title = timerState === 'running' ? `[${m}:${s}] 专注中 · 学习计划` : DEFAULT_TITLE;
+      document.title = timerState === 'running' ? `[${m}:${s}] 专注中 · Study Plan` : DEFAULT_TITLE;
     }
 
     function setTimerPreset(mins, btn) {
@@ -2664,9 +2503,7 @@
         syncTimerFromClock();
         if (timerState === 'running') stopTimer(false);
       } else {
-        if (timerState === 'done' || timerSeconds <= 0) {
-          timerSeconds = timerPresetSeconds;
-        }
+        if (timerState === 'done' || timerSeconds <= 0) timerSeconds = timerPresetSeconds;
         timerState = 'running';
         timerEndAt = Date.now() + timerSeconds * 1000;
         btn.innerHTML = '<i class="ti ti-player-pause ti-sm"></i>暂停';
@@ -2759,24 +2596,19 @@
         if (pdfModal && pdfModal.classList.contains('open')) closePdfModal();
       }
     });
-    function initCloudAndAuth() { updateAuthUI(); }
 
     function exportBackup() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const blobUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = blobUrl;
-      a.download = `study_dashboard_backup_${getRealTodayStr()}.json`;
+      a.download = `study_plan_backup_${getRealTodayStr()}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
       showToast('已导出备份');
     }
 
     function importBackup(event) {
-      if (!requireEditAuth()) {
-        event.target.value = '';
-        return;
-      }
       const file = event.target.files[0];
       if (!file) return;
       if (file.size > 2 * 1024 * 1024) {
@@ -2795,9 +2627,8 @@
           }
           state = clean;
           saveState();
-          scheduleCloudSave(true);
           renderAll();
-          showToast('已导入并同步云端');
+          showToast('已导入备份');
         } catch (err) {
           showToast('备份文件格式错误');
         }
@@ -2807,18 +2638,15 @@
     }
 
     function confirmReset() {
-      if (!requireEditAuth()) return;
-      if (confirm('清空所有打卡记录和随手记？建议先点右上角“导出”。')) {
+      if (confirm('清空所有本地打卡记录和随手记？建议先点右上角“导出”。')) {
         state = createEmptyState();
         saveState();
-        scheduleCloudSave(true);
         renderAll();
         showToast('已清空记录');
       }
     }
 
     renderAll();
-    initCloudAndAuth();
   </script>
 </body>
 </html>

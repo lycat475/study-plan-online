@@ -1,5 +1,17 @@
 .DS_Store
 Thumbs.db
 *.log
-# 如需在本地放置私人 PDF 资料，取消下方注释避免误提交到公开仓库
-# public/files/**/*.pdf
+*.tmp
+*.dat
+*.env
+.env.*
+.wrangler/
+__pycache__/
+*.pyc
+node_modules/
+
+# 保护个人私密资料与服务端真实密钥配置，避免误提交至公开仓库
+public/_worker.js
+public/files/**/*.pdf
+public/files/**/*.mp3
+STUDY_HANDOFF.md

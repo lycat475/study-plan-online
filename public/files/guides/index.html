@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <title>零基础速通讲义库 · Study Plan</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+  <meta name="theme-color" content="#ffe033" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css" integrity="sha384-XAeMOW3g/ahgKWjRcH7Xp+LVEQ/hkKrV0zkAUTnFwlaWK1aXfd9vVufdwqr/836i" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --paper: #f4f4f0;
+      --paper-dot: #d4d4cc;
+      --surface: #ffffff;
+      --ink: #111111;
+      --ink-soft: #3f3f46;
+      --ink-muted: #52525b;
+      --yellow: #ffe033;
+      --mint: #7ef0a8;
+      --mint-pale: #e8fce9;
+      --sky: #bfe0ff;
+      --violet: #ddd6fe;
+      --teal: #99f6e4;
+      --coral: #ffb48a;
+      --coral-pale: #fff1e8;
+      --b: 2px solid var(--ink);
+      --sh: 4px 4px 0 rgba(17, 17, 17, 0.22);
+      --sh-sm: 2px 2px 0 rgba(17, 17, 17, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 22px 24px 64px;
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--paper-dot) 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+
+    .topbar {
+      background: var(--surface);
+      border: var(--b); border-radius: 8px; box-shadow: var(--sh);
+      padding: 16px 20px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand-stamp {
+      width: 40px; height: 40px;
+      background: var(--yellow); border: var(--b); border-radius: 6px; box-shadow: var(--sh-sm);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-stamp .ti { font-size: 22px; line-height: 1; }
+    .brand h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border: var(--b); border-radius: 6px;
+      background: var(--surface); color: var(--ink);
+      font-size: 14px; font-weight: 800; text-decoration: none;
+      cursor: pointer; box-shadow: var(--sh-sm); font-family: inherit;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn:hover { background: var(--paper); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+    .btn.primary { background: var(--yellow); }
+    .btn.mint { background: var(--mint); }
+    .btn.active { background: var(--ink); color: var(--surface); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border: 1.5px solid var(--ink); border-radius: 6px;
+      font-size: 14px; font-weight: 800; background: var(--paper);
+    }
+    .pill.math, .pill.lin { background: var(--sky); }
+    .pill.c { background: var(--teal); }
+    .pill.eng { background: var(--yellow); }
+    .pill.sec { background: var(--violet); }
+    .pill.done { background: var(--mint); }
+
+    .nav-bar {
+      background: var(--surface);
+      border: var(--b); border-radius: 8px; box-shadow: var(--sh-sm);
+      padding: 10px 12px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .guide-card {
+      background: var(--surface);
+      border: var(--b); border-radius: 8px; box-shadow: var(--sh);
+      padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      cursor: pointer;
+    }
+    .guide-card.is-read { background: var(--mint-pale); }
+    .guide-card:hover { background: #fffef5; }
+    .guide-title { font-size: 18px; font-weight: 800; line-height: 1.38; }
+    .guide-sub { font-size: 14px; color: var(--ink-soft); }
+    .guide-days { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Article view */
+    .article-head {
+      background: var(--surface);
+      border: var(--b); border-radius: 8px; box-shadow: var(--sh);
+      padding: 20px 22px; margin-bottom: 16px;
+    }
+    .article-head h2 { margin: 12px 0 8px; font-size: 28px; line-height: 1.3; }
+    .article-head p { margin: 0; color: var(--ink-soft); }
+
+    .sec-card {
+      background: var(--surface);
+      border: var(--b); border-radius: 8px; box-shadow: var(--sh);
+      padding: 20px 22px; margin-bottom: 16px;
+    }
+    .sec-title {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border: var(--b); border-radius: 6px;
+      background: var(--yellow); font-size: 16px; font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .sec-title.sky { background: var(--sky); }
+    .sec-title.mint { background: var(--mint); }
+    .sec-title.coral { background: var(--coral); }
+    .sec-title.violet { background: var(--violet); }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 12px;
+    }
+    .cheat-item {
+      border: 1.5px solid var(--ink); border-radius: 6px;
+      padding: 12px 14px; background: #fafaf7;
+      overflow-x: auto;
+    }
+    .cheat-label {
+      font-size: 14px; font-weight: 800;
+      padding-bottom: 6px; margin-bottom: 8px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .workflow-list { margin: 0; padding-left: 24px; }
+    .workflow-list li { margin-bottom: 10px; overflow-x: auto; }
+
+    .ex-box {
+      border: 1.5px solid var(--ink); border-radius: 6px;
+      margin-bottom: 12px; overflow: hidden; background: var(--surface);
+    }
+    .ex-q {
+      padding: 12px 16px; background: #fafaf7; font-weight: 700;
+      border-bottom: 1.5px solid var(--ink); overflow-x: auto;
+    }
+    .ex-details summary {
+      padding: 10px 16px; background: var(--mint-pale);
+      font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .ex-body { padding: 12px 16px 14px; border-top: 1.5px solid var(--ink); }
+    .ex-ans {
+      margin-top: 10px; padding: 10px 12px;
+      border: 1.5px solid var(--ink); border-radius: 4px;
+      background: var(--mint-pale); font-weight: 800; overflow-x: auto;
+    }
+
+    .pitfall-list { margin: 0; padding-left: 22px; }
+    .pitfall-list li { margin-bottom: 8px; }
+
+    .link-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    pre {
+      margin: 8px 0; padding: 12px 14px;
+      border: var(--b); border-radius: 6px;
+      background: #18181b; color: #f4f4f5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px; line-height: 1.6; overflow-x: auto;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+    p code, li code, .cheat-item code:not([class]), .ex-q code, .ex-ans code {
+      background: #ecece6; border: 1px solid #c7c7be; border-radius: 4px; padding: 1px 5px; color: var(--ink);
+    }
+    .katex-display { margin: 10px 0 !important; overflow-x: auto; overflow-y: hidden; }
+
+    @media (max-width: 640px) {
+      body { padding: 12px 12px 44px; font-size: 15px; }
+      .brand h1 { font-size: 22px; }
+      .article-head h2 { font-size: 22px; }
+      .guide-grid, .cheat-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <a class="btn" href="../../index.html"><i class="ti ti-arrow-left"></i>返回计划表</a>
+        <span class="brand-stamp" aria-hidden="true"><i class="ti ti-book-2"></i></span>
+        <h1>零基础速通讲义库</h1>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="pill done" id="read-stat">已读通 0 篇</span>
+        <a class="btn primary" href="../quiz/index.html"><i class="ti ti-checklist"></i>去刷互动选填</a>
+      </div>
+    </header>
+
+    <nav class="nav-bar">
+      <div class="filter-group" id="subj-tabs">
+        <button class="btn active" data-subj="all" onclick="setSubj('all')">全部讲义</button>
+        <button class="btn" data-subj="math" onclick="setSubj('math')">高等数学</button>
+        <button class="btn" data-subj="lin" onclick="setSubj('lin')">线性代数</button>
+        <button class="btn" data-subj="c" onclick="setSubj('c')">C语言</button>
+        <button class="btn" data-subj="eng" onclick="setSubj('eng')">英语/四级</button>
+        <button class="btn" data-subj="sec" onclick="setSubj('sec')">信安/CTF</button>
+      </div>
+    </nav>
+
+    <main id="app"></main>
+  </div>
+
+  <script>window.STUDY_GUIDES = [];</script>
+  <script src="data/demo_guides.js?v=2.0.0"></script>
+  <script>
+    const READ_KEY = 'study_guides_demo_v2';
+    let readMap = {};
+    let curSubj = 'all';
+    let activeId = null;
+
+    function loadRead() {
+      try { readMap = JSON.parse(localStorage.getItem(READ_KEY) || '{}') || {}; } catch (e) { readMap = {}; }
+    }
+    function saveRead() {
+      try { localStorage.setItem(READ_KEY, JSON.stringify(readMap)); } catch (e) {}
+    }
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function updateStat() {
+      const done = window.STUDY_GUIDES.filter(g => readMap[g.id]).length;
+      document.getElementById('read-stat').textContent = `已读通 ${done} / ${window.STUDY_GUIDES.length} 篇`;
+    }
+
+    function setSubj(s) {
+      curSubj = s;
+      activeId = null;
+      document.querySelectorAll('#subj-tabs .btn').forEach(b => b.classList.toggle('active', b.dataset.subj === s));
+      render();
+    }
+
+    function openGuide(id) {
+      activeId = id;
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function toggleRead(id) {
+      readMap[id] = !readMap[id];
+      saveRead();
+      render();
+    }
+
+    function renderList() {
+      const list = window.STUDY_GUIDES.filter(g => curSubj === 'all' || g.subject === curSubj);
+      return `<div class="guide-grid">${list.map(g => {
+        const done = !!readMap[g.id];
+        return `
+          <div class="guide-card ${done ? 'is-read' : ''}" onclick="openGuide('${g.id}')">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <span class="pill ${g.subject}">${esc(g.subjectLabel)}</span>
+              ${done ? '<span class="pill done"><i class="ti ti-check"></i>已读通</span>' : ''}
+            </div>
+            <div class="guide-title">${esc(g.title)}</div>
+            <div class="guide-sub">${esc(g.subtitle)}</div>
+            <div class="guide-days">${(g.days || []).map(d => `<span class="pill">${esc(d)}</span>`).join('')}</div>
+          </div>
+        `;
+      }).join('')}</div>`;
+    }
+
+    function renderArticle(g) {
+      const done = !!readMap[g.id];
+      const idx = window.STUDY_GUIDES.findIndex(x => x.id === g.id);
+      const prev = idx > 0 ? window.STUDY_GUIDES[idx - 1] : null;
+      const next = idx >= 0 && idx < window.STUDY_GUIDES.length - 1 ? window.STUDY_GUIDES[idx + 1] : null;
+
+      return `
+        <header class="article-head">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <button class="btn" onclick="setSubj(curSubj)"><i class="ti ti-arrow-left"></i>返回目录</button>
+              <span class="pill ${g.subject}">${esc(g.subjectLabel)}</span>
+              ${(g.days || []).map(d => `<span class="pill">对应 ${esc(d)}</span>`).join('')}
+            </div>
+            <button class="btn ${done ? 'mint' : 'primary'}" onclick="toggleRead('${g.id}')">
+              <i class="ti ${done ? 'ti-check' : 'ti-bookmark'}"></i>${done ? '已标记读通' : '标记为已读通'}
+            </button>
+          </div>
+          <h2>${esc(g.title)}</h2>
+          <p>${esc(g.subtitle)}</p>
+        </header>
+
+        <section class="sec-card">
+          <div class="sec-title sky"><i class="ti ti-bulb"></i>1. 零基础直觉理解</div>
+          <div>${g.intuition}</div>
+        </section>
+
+        <section class="sec-card">
+          <div class="sec-title"><i class="ti ti-table"></i>2. 必背公式 / 语法 / 命令速查卡</div>
+          <div class="cheat-grid">
+            ${(g.cheatsheet || []).map(c => `
+              <div class="cheat-item">
+                <div class="cheat-label">${esc(c.label)}</div>
+                <div>${c.content}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="sec-card">
+          <div class="sec-title mint"><i class="ti ti-route"></i>3. 固定解题套路（照步骤算通）</div>
+          <ol class="workflow-list">
+            ${(g.workflow || []).map(w => `<li>${w}</li>`).join('')}
+          </ol>
+        </section>
+
+        <section class="sec-card">
+          <div class="sec-title violet"><i class="ti ti-pencil"></i>4. 手把手带做例题（先自己想，再点开看步骤）</div>
+          ${(g.examples || []).map((ex, i) => `
+            <div class="ex-box">
+              <div class="ex-q">例 ${i + 1}：${ex.q}</div>
+              <details class="ex-details" open>
+                <summary><i class="ti ti-list-details"></i> 点击折叠 / 展开分步拆解</summary>
+                <div class="ex-body">
+                  <ol class="workflow-list">${(ex.steps || []).map(s => `<li>${s}</li>`).join('')}</ol>
+                  <div class="ex-ans">结论：${ex.ans}</div>
+                </div>
+              </details>
+            </div>
+          `).join('')}
+        </section>
+
+        <section class="sec-card">
+          <div class="sec-title coral"><i class="ti ti-alert-triangle"></i>5. 考场高频踩坑提醒</div>
+          <ul class="pitfall-list">
+            ${(g.pitfalls || []).map(p => `<li>${p}</li>`).join('')}
+          </ul>
+        </section>
+
+        ${(g.links && g.links.length) ? `
+          <section class="sec-card">
+            <div class="sec-title mint"><i class="ti ti-rocket"></i>6. 学完立刻动手练</div>
+            <div class="link-row">
+              ${g.links.map(l => {
+                const isExt = /^https?:\/\//i.test(l.url);
+                const icon = l.kind === 'quiz' ? 'ti-checklist' : (l.kind === 'ctf' ? 'ti-flag' : 'ti-file-type-pdf');
+                const cls = l.kind === 'quiz' ? 'primary' : (l.kind === 'ctf' ? 'mint' : '');
+                return `<a class="btn ${cls}" href="${esc(l.url)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''}><i class="ti ${icon}"></i>${esc(l.label)}</a>`;
+              }).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px">
+          ${prev ? `<button class="btn" onclick="openGuide('${prev.id}')"><i class="ti ti-arrow-left"></i>上一篇：${esc(prev.title)}</button>` : '<span></span>'}
+          ${next ? `<button class="btn primary" onclick="openGuide('${next.id}')">下一篇：${esc(next.title)}<i class="ti ti-arrow-right"></i></button>` : '<span></span>'}
+        </div>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      const g = activeId ? window.STUDY_GUIDES.find(x => x.id === activeId) : null;
+      app.innerHTML = g ? renderArticle(g) : renderList();
+      updateStat();
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(app, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadRead();
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      const subj = params.get('subject');
+      if (id && window.STUDY_GUIDES.some(g => g.id === id)) {
+        openGuide(id);
+      } else if (subj && ['math', 'lin', 'c', 'eng', 'sec'].includes(subj)) {
+        setSubj(subj);
+      } else {
+        render();
+      }
+    });
+  </script>
+</body>
+</html>

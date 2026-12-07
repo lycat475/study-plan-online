@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <title>互动刷题台 · Study Plan</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+  <meta name="theme-color" content="#ffe033" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css" integrity="sha384-XAeMOW3g/ahgKWjRcH7Xp+LVEQ/hkKrV0zkAUTnFwlaWK1aXfd9vVufdwqr/836i" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --paper: #f4f4f0;
+      --paper-dot: #d4d4cc;
+      --surface: #ffffff;
+      --ink: #111111;
+      --ink-soft: #3f3f46;
+      --ink-muted: #52525b;
+      --yellow: #ffe033;
+      --mint: #7ef0a8;
+      --mint-pale: #e8fce9;
+      --sky: #bfe0ff;
+      --violet: #ddd6fe;
+      --teal: #99f6e4;
+      --coral: #ffb48a;
+      --coral-pale: #fff1e8;
+      --b: 2px solid var(--ink);
+      --sh: 4px 4px 0 rgba(17, 17, 17, 0.22);
+      --sh-sm: 2px 2px 0 rgba(17, 17, 17, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 22px 24px 64px;
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--paper-dot) 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+
+    .topbar {
+      background: var(--surface);
+      border: var(--b);
+      border-radius: 8px;
+      box-shadow: var(--sh);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand-stamp {
+      width: 40px; height: 40px;
+      background: var(--yellow); border: var(--b); border-radius: 6px; box-shadow: var(--sh-sm);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-stamp .ti { font-size: 22px; line-height: 1; }
+    .brand h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px; border: var(--b); border-radius: 6px;
+      font-size: 14px; font-weight: 800; background: var(--paper);
+    }
+    .pill.mint { background: var(--mint); }
+    .pill.coral { background: var(--coral); }
+    .pill.yellow { background: var(--yellow); }
+    .pill.sky { background: var(--sky); }
+    .pill.teal { background: var(--teal); }
+    .pill.violet { background: var(--violet); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border: var(--b); border-radius: 6px;
+      background: var(--surface); color: var(--ink);
+      font-size: 14px; font-weight: 800; text-decoration: none;
+      cursor: pointer; box-shadow: var(--sh-sm); font-family: inherit;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn:hover { background: var(--paper); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+    .btn.primary { background: var(--yellow); }
+    .btn.mint { background: var(--mint); }
+    .btn.coral { background: var(--coral); }
+    .btn.active { background: var(--ink); color: var(--surface); }
+
+    .nav-bar {
+      background: var(--surface);
+      border: var(--b);
+      border-radius: 8px;
+      box-shadow: var(--sh-sm);
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .paper-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .paper-card {
+      background: var(--surface);
+      border: var(--b);
+      border-radius: 8px;
+      box-shadow: var(--sh);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .paper-card:hover { background: #fffef5; }
+    .paper-card:active { transform: translate(2px, 2px); box-shadow: var(--sh-sm); }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .paper-title { font-size: 18px; font-weight: 800; line-height: 1.38; }
+    .paper-prog {
+      height: 10px; border: 1.5px solid var(--ink); border-radius: 4px;
+      background: var(--paper); overflow: hidden;
+    }
+    .paper-prog-fill { height: 100%; background: var(--mint); }
+    .paper-foot { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; color: var(--ink-muted); }
+
+    /* Quiz workspace */
+    .quiz-head {
+      background: var(--surface);
+      border: var(--b);
+      border-radius: 8px;
+      box-shadow: var(--sh);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .quiz-head-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .quiz-head h2 { margin: 0; font-size: 20px; font-weight: 800; }
+    .paper-filter-row {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .audio-bar {
+      position: sticky; top: 8px; z-index: 25;
+      background: var(--yellow);
+      border: var(--b); border-radius: 8px; box-shadow: var(--sh-sm);
+      padding: 12px 16px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    }
+    .audio-bar audio { flex: 1 1 280px; height: 38px; }
+
+    .sheet-strip {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding-top: 10px; border-top: 1.5px solid var(--ink);
+    }
+    .q-dot {
+      min-width: 34px; height: 32px; padding: 0 7px;
+      border: 1.5px solid var(--ink); border-radius: 4px;
+      background: var(--paper); color: var(--ink);
+      font-size: 14px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none;
+    }
+    .q-dot.is-big { background: #f3efff; border-style: dashed; }
+    .q-dot.ok { background: var(--mint); border-style: solid; }
+    .q-dot.bad { background: var(--coral); border-style: solid; }
+    .q-dot:hover { background: var(--yellow); }
+
+    .sec-banner {
+      margin: 22px 0 12px;
+      padding: 8px 14px;
+      background: var(--yellow);
+      border: var(--b); border-radius: 8px; box-shadow: var(--sh-sm);
+      font-size: 18px; font-weight: 800;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .sec-banner.is-big { background: var(--violet); }
+
+    .passage-card {
+      background: var(--surface);
+      border: var(--b); border-radius: 8px; box-shadow: var(--sh-sm);
+      margin-bottom: 14px; overflow: hidden;
+    }
+    .passage-card summary {
+      padding: 12px 16px;
+      background: var(--sky);
+      font-weight: 800; font-size: 16px; cursor: pointer;
+      list-style: none; display: flex; align-items: center; justify-content: space-between;
+    }
+    .passage-body {
+      padding: 16px 20px;
+      border-top: var(--b);
+      font-size: 16px;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    .passage-body p { margin: 0 0 12px; }
+
+    .q-card {
+      background: var(--surface);
+      border: var(--b); border-radius: 8px; box-shadow: var(--sh);
+      margin-bottom: 16px; scroll-margin-top: 90px; overflow: hidden;
+    }
+    .q-card.state-ok { border-color: var(--ink); }
+    .q-top {
+      padding: 14px 20px;
+      background: #fafaf7;
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .q-meta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-meta-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .q-num {
+      padding: 3px 10px; border: var(--b); border-radius: 6px;
+      background: var(--ink); color: var(--surface);
+      font-size: 14px; font-weight: 800;
+    }
+    .q-stem { font-size: 16px; font-weight: 600; overflow-x: auto; }
+    .q-stem p { margin: 5px 0; }
+
+    .q-body { padding: 14px 20px 18px; }
+
+    .opt-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-list.compact { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+    .opt-btn {
+      display: flex; align-items: flex-start; gap: 12px;
+      width: 100%; text-align: left;
+      padding: 11px 14px;
+      border: var(--b); border-radius: 6px;
+      background: var(--surface); color: var(--ink);
+      font-size: 16px; font-weight: 600; font-family: inherit;
+      cursor: pointer; box-shadow: var(--sh-sm);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease;
+    }
+    .opt-btn:hover { background: var(--paper); }
+    .opt-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+    .opt-btn.picked-ok, .opt-btn.reveal-ok { background: var(--mint); }
+    .opt-btn.picked-bad { background: var(--coral); }
+    .opt-key {
+      flex: 0 0 auto;
+      min-width: 28px; height: 28px; padding: 0 6px;
+      border: 1.5px solid var(--ink); border-radius: 4px;
+      background: var(--paper); font-size: 14px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .opt-text { flex: 1; overflow-x: auto; }
+
+    .fill-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .fill-input {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border: var(--b); border-radius: 6px;
+      background: var(--paper); color: var(--ink);
+      font-size: 16px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .fill-input:focus { outline: none; background: var(--surface); }
+
+    .self-tip {
+      font-size: 14px; color: var(--ink-muted); font-weight: 700; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .self-grade-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border: var(--b); border-radius: 6px;
+      background: var(--mint-pale);
+      font-size: 16px;
+    }
+    .feedback.bad { background: var(--coral-pale); }
+    .feedback.neutral { background: #fffbeb; }
+    .fb-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-weight: 800; margin-bottom: 8px;
+    }
+    .fb-ans {
+      padding: 8px 12px;
+      border: 1.5px solid var(--ink); border-radius: 4px;
+      background: var(--surface); margin-bottom: 8px;
+      font-weight: 700; overflow-x: auto;
+    }
+    .fb-exp { color: var(--ink-soft); font-size: 16px; overflow-x: auto; }
+
+    pre {
+      margin: 10px 0; padding: 12px 14px;
+      border: var(--b); border-radius: 6px;
+      background: #18181b; color: #f4f4f5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px; line-height: 1.6; overflow-x: auto;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+    .q-stem code:not(.lang-c), .opt-text code, .fb-ans code, .fb-exp code {
+      background: #ecece6; border: 1px solid #c7c7be; border-radius: 4px; padding: 1px 5px; color: var(--ink);
+    }
+    .tok-kw { color: #93c5fd; font-weight: 700; }
+    .tok-pp { color: #f9a8d4; }
+    .tok-str { color: #86efac; }
+    .tok-num { color: #fde047; }
+    .tok-cmt { color: #a1a1aa; font-style: italic; }
+
+    .empty-box {
+      background: var(--surface); border: var(--b); border-radius: 8px; box-shadow: var(--sh);
+      padding: 32px 20px; text-align: center; font-weight: 800;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 12px 12px 44px; font-size: 15px; }
+      .brand h1 { font-size: 22px; }
+      .paper-grid { grid-template-columns: 1fr; }
+      .audio-bar { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <a class="btn" href="../../index.html"><i class="ti ti-arrow-left"></i>返回计划表</a>
+        <span class="brand-stamp" aria-hidden="true"><i class="ti ti-pencil-check"></i></span>
+        <h1>互动刷题台</h1>
+      </div>
+      <div class="stats-row" id="global-stats"></div>
+    </header>
+
+    <nav class="nav-bar">
+      <div class="filter-group" id="subj-tabs">
+        <button class="btn active" data-subj="all" onclick="setSubject('all')">全部试卷</button>
+        <button class="btn" data-subj="math" onclick="setSubject('math')">高等数学</button>
+        <button class="btn" data-subj="lin" onclick="setSubject('lin')">线性代数</button>
+        <button class="btn" data-subj="c" onclick="setSubject('c')">C语言</button>
+        <button class="btn" data-subj="eng" onclick="setSubject('eng')">通用英语</button>
+      </div>
+      <div class="filter-group">
+        <button class="btn primary" id="btn-wrong-mode" onclick="openWrongBook()"><i class="ti ti-alert-triangle"></i>错题本 (<span id="wrong-count">0</span>)</button>
+        <button class="btn mint" onclick="openRandomDrill()"><i class="ti ti-dice-5"></i>随机 15 题</button>
+        <a class="btn" href="../guides/index.html"><i class="ti ti-bulb"></i>速通讲义</a>
+      </div>
+    </nav>
+
+    <main id="app"></main>
+  </div>
+
+  <script>window.QUIZ_PAPERS = []; window.QUIZ_BIG_APPEND = {};</script>
+  <script src="data/demo_quiz.js?v=2.0.0"></script>
+  <script>
+    const PAPER_FILE_LINKS = {
+      demo_math: { ans: '../tutor/demo_solution.html' }
+    };
+    const STORE_KEY = 'study_quiz_demo_v2';
+    let quizState = { answers: {}, wrong: {} };
+    let currentSubj = 'all';
+    let currentView = 'list'; // 'list' | 'paper' | 'wrong' | 'random'
+    let activePaperId = null;
+    let paperFilter = 'all'; // 'all' | 'small' | 'big'
+    let randomItems = [];
+    let revealedSelf = {};
+
+    function mergeBigQuestions() {
+      const appendMap = window.QUIZ_BIG_APPEND || {};
+      for (const p of window.QUIZ_PAPERS) {
+        const extra = appendMap[p.id];
+        if (!Array.isArray(extra) || !extra.length) continue;
+        const seen = new Set(p.questions.map(q => q.id));
+        for (const bq of extra) {
+          if (!seen.has(bq.id)) {
+            p.questions.push(bq);
+            seen.add(bq.id);
+          }
+        }
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          quizState.answers = parsed.answers || {};
+          quizState.wrong = parsed.wrong || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(quizState)); } catch (e) {}
+    }
+
+    function qKey(paperId, qid) { return paperId + '::' + qid; }
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function normalizeFill(str) {
+      return String(str == null ? '' : str)
+        .replace(/[，]/g, ',')
+        .replace(/[；]/g, ';')
+        .replace(/[（]/g, '(')
+        .replace(/[）]/g, ')')
+        .replace(/[‘’]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/[−–—]/g, '-')
+        .replace(/\s+/g, '')
+        .trim()
+        .toLowerCase();
+    }
+
+    function getAllFlatQuestions() {
+      const out = [];
+      for (const p of window.QUIZ_PAPERS) {
+        for (const q of p.questions) out.push({ paper: p, q });
+      }
+      return out;
+    }
+
+    function renderStats() {
+      const all = getAllFlatQuestions();
+      let done = 0, ok = 0;
+      for (const { paper, q } of all) {
+        const rec = quizState.answers[qKey(paper.id, q.id)];
+        if (rec) {
+          done++;
+          if (rec.ok) ok++;
+        }
+      }
+      const wrongCnt = Object.keys(quizState.wrong).filter(k => quizState.wrong[k]).length;
+      const acc = done ? Math.round(ok / done * 100) + '%' : '—';
+      document.getElementById('wrong-count').textContent = wrongCnt;
+      document.getElementById('global-stats').innerHTML = `
+        <span class="pill sky"><i class="ti ti-files"></i>${window.QUIZ_PAPERS.length} 卷 · ${all.length} 题</span>
+        <span class="pill mint"><i class="ti ti-check"></i>已刷 ${done} · 正确率 ${acc}</span>
+        <span class="pill coral"><i class="ti ti-bookmark"></i>错题 ${wrongCnt}</span>
+      `;
+    }
+
+    function setSubject(subj) {
+      currentSubj = subj;
+      currentView = 'list';
+      activePaperId = null;
+      document.querySelectorAll('#subj-tabs .btn').forEach(b => b.classList.toggle('active', b.dataset.subj === subj));
+      renderApp();
+    }
+
+    function openPaper(paperId) {
+      activePaperId = paperId;
+      currentView = 'paper';
+      paperFilter = 'all';
+      revealedSelf = {};
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function setPaperFilter(mode) {
+      paperFilter = mode;
+      renderApp();
+    }
+
+    function openWrongBook() {
+      currentView = 'wrong';
+      activePaperId = null;
+      revealedSelf = {};
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openRandomDrill() {
+      const pool = getAllFlatQuestions().filter(({ paper }) => currentSubj === 'all' || paper.subject === currentSubj);
+      const copy = pool.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      randomItems = copy.slice(0, 15);
+      currentView = 'random';
+      activePaperId = null;
+      revealedSelf = {};
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function subjPillClass(subj) {
+      return subj === 'c' ? 'teal' : (subj === 'eng' ? 'violet' : 'sky');
+    }
+
+    function renderPaperList() {
+      const papers = window.QUIZ_PAPERS.filter(p => currentSubj === 'all' || p.subject === currentSubj);
+      if (!papers.length) {
+        return `<div class="empty-box">该分类暂无试卷</div>`;
+      }
+      return `<div class="paper-grid">${papers.map(p => {
+        const total = p.questions.length;
+        const bigCnt = p.questions.filter(q => q.type === 'essay').length;
+        const smallCnt = total - bigCnt;
+        let done = 0, ok = 0;
+        for (const q of p.questions) {
+          const rec = quizState.answers[qKey(p.id, q.id)];
+          if (rec) { done++; if (rec.ok) ok++; }
+        }
+        const pct = total ? Math.round(done / total * 100) : 0;
+        const kindLbl = p.kind === 'exam' ? '历年真题' : '学业辅导';
+        const countDesc = bigCnt ? `选填 ${smallCnt} + 大题 ${bigCnt}` : `共 ${total} 题`;
+        return `
+          <div class="paper-card" onclick="openPaper('${p.id}')">
+            <div class="paper-meta">
+              <span class="pill ${subjPillClass(p.subject)}">${esc(p.subjectLabel)}</span>
+              <span class="pill">${kindLbl}</span>
+              ${bigCnt ? `<span class="pill violet">含 ${bigCnt} 道大题</span>` : ''}
+              ${p.audioUrl ? '<span class="pill yellow"><i class="ti ti-headphones"></i>含听力</span>' : ''}
+            </div>
+            <div class="paper-title">${esc(p.title)}</div>
+            <div class="paper-prog"><div class="paper-prog-fill" style="width:${pct}%"></div></div>
+            <div class="paper-foot">
+              <span>${countDesc} · 已做 ${done} · 对 ${ok}</span>
+              <span>点击开刷 →</span>
+            </div>
+          </div>
+        `;
+      }).join('')}</div>`;
+    }
+
+    function renderQuestionCard(paper, q, idx, showPaperTag) {
+      const key = qKey(paper.id, q.id);
+      const rec = quizState.answers[key];
+      const inWrong = !!quizState.wrong[key];
+      const domId = 'card-' + key.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+      let bodyHtml = '';
+      if (q.type === 'choice' || q.type === 'judge') {
+        const opts = q.type === 'judge'
+          ? [{ key: 'T', text: '正确（√）' }, { key: 'F', text: '错误（×）' }]
+          : (q.options || []);
+        const isCompact = opts.length >= 8;
+        bodyHtml = `<div class="opt-list ${isCompact ? 'compact' : ''}">` + opts.map(o => {
+          let cls = '';
+          if (rec) {
+            if (o.key === q.answer) cls = 'reveal-ok';
+            if (rec.val === o.key) cls = rec.ok ? 'picked-ok' : 'picked-bad';
+          }
+          return `
+            <button type="button" class="opt-btn ${cls}" onclick="pickChoice('${paper.id}','${q.id}','${esc(o.key)}')">
+              <span class="opt-key">${esc(o.key)}</span>
+              <span class="opt-text">${o.text}</span>
+            </button>
+          `;
+        }).join('') + `</div>`;
+      } else if (q.type === 'fill') {
+        const val = rec ? (rec.val || '') : '';
+        bodyHtml = `
+          <div class="fill-row">
+            <input class="fill-input" id="inp-${domId}" type="text" value="${esc(val)}" placeholder="输入答案后回车或点提交（自动忽略空格）" onkeydown="if(event.key==='Enter')submitFill('${paper.id}','${q.id}','inp-${domId}')" />
+            <button type="button" class="btn primary" onclick="submitFill('${paper.id}','${q.id}','inp-${domId}')"><i class="ti ti-check"></i>提交判分</button>
+            <button type="button" class="btn" onclick="skipReveal('${paper.id}','${q.id}')"><i class="ti ti-eye"></i>直接看答案</button>
+          </div>
+        `;
+      } else if (q.type === 'essay') {
+        // self-grade big question (calculation / proof / programming)
+        const isRev = !!rec || !!revealedSelf[key];
+        bodyHtml = `
+          <div class="self-tip"><i class="ti ti-notebook"></i>大题建议在草稿纸或编译器独立完成后，点「核对参考解答」自判对错</div>
+          ${!isRev ? `
+            <button type="button" class="btn primary" onclick="revealSelf('${paper.id}','${q.id}')"><i class="ti ti-eye"></i>我做完了，核对参考解答</button>
+          ` : `
+            <div class="self-grade-row">
+              <button type="button" class="btn ${rec && rec.ok ? 'mint active' : 'mint'}" onclick="markSelf('${paper.id}','${q.id}', true)"><i class="ti ti-check"></i>我算对了</button>
+              <button type="button" class="btn ${rec && !rec.ok ? 'coral active' : 'coral'}" onclick="markSelf('${paper.id}','${q.id}', false)"><i class="ti ti-x"></i>算错了，入错题本</button>
+            </div>
+          `}
+        `;
+      } else {
+        // self-grade complex math/matrix fill
+        const isRev = !!rec || !!revealedSelf[key];
+        bodyHtml = `
+          <div class="self-tip"><i class="ti ti-pencil"></i>本题含公式或矩阵，建议在草稿纸算完后点「核对答案」自判对错</div>
+          ${!isRev ? `
+            <button type="button" class="btn primary" onclick="revealSelf('${paper.id}','${q.id}')"><i class="ti ti-eye"></i>我算完了，核对参考答案</button>
+          ` : `
+            <div class="self-grade-row">
+              <button type="button" class="btn ${rec && rec.ok ? 'mint active' : 'mint'}" onclick="markSelf('${paper.id}','${q.id}', true)"><i class="ti ti-check"></i>我算对了</button>
+              <button type="button" class="btn ${rec && !rec.ok ? 'coral active' : 'coral'}" onclick="markSelf('${paper.id}','${q.id}', false)"><i class="ti ti-x"></i>算错了，入错题本</button>
+            </div>
+          `}
+        `;
+      }
+
+      const showFb = !!rec || ((q.type === 'self' || q.type === 'essay') && !!revealedSelf[key]);
+      let fbHtml = '';
+      if (showFb) {
+        const fbCls = !rec ? 'neutral' : (rec.ok ? '' : 'bad');
+        const statusTxt = !rec
+          ? (q.type === 'essay' ? '请对照完整参考解答自判对错' : '请对照标准答案自判对错')
+          : (rec.ok ? '回答正确！' : '回答有误，已自动收入错题本');
+        fbHtml = `
+          <div class="feedback ${fbCls}">
+            <div class="fb-head">
+              <span><i class="ti ${!rec ? 'ti-help' : (rec.ok ? 'ti-circle-check' : 'ti-circle-x')}"></i> ${statusTxt}</span>
+              ${inWrong ? `<button type="button" class="btn" onclick="removeWrong('${paper.id}','${q.id}')"><i class="ti ti-trash"></i>移出错题本</button>` : ''}
+            </div>
+            <div class="fb-ans">参考答案：${q.answer}</div>
+            ${q.explain ? `<div class="fb-exp"><strong>${q.type === 'essay' ? '详细解答：' : '解析：'}</strong>${q.explain}</div>` : ''}
+          </div>
+        `;
+      }
+
+      const typeLabel = q.type === 'choice' ? '选择' : (q.type === 'judge' ? '判断' : (q.type === 'fill' ? '自动判分填空' : (q.type === 'essay' ? '大题自判' : '公式自判填空')));
+      const typePillCls = q.type === 'essay' ? 'violet' : subjPillClass(paper.subject);
+      return `
+        <article class="q-card" id="${domId}">
+          <div class="q-top">
+            <div class="q-meta">
+              <div class="q-meta-left">
+                <span class="q-num">${esc(q.num)}</span>
+                <span class="pill ${typePillCls}">${typeLabel}</span>
+                ${showPaperTag ? `<span class="pill">${esc(paper.short)}</span>` : ''}
+                ${inWrong ? `<span class="pill coral">错题本</span>` : ''}
+              </div>
+            </div>
+            <div class="q-stem">${q.stem}</div>
+          </div>
+          <div class="q-body">
+            ${bodyHtml}
+            ${fbHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPaperView(paper) {
+      const total = paper.questions.length;
+      const bigTotal = paper.questions.filter(q => q.type === 'essay').length;
+      const smallTotal = total - bigTotal;
+      const hasBoth = bigTotal > 0 && smallTotal > 0;
+      const visibleQuestions = paper.questions.filter(q => {
+        if (!hasBoth || paperFilter === 'all') return true;
+        return paperFilter === 'big' ? q.type === 'essay' : q.type !== 'essay';
+      });
+      let done = 0, ok = 0;
+      for (const q of paper.questions) {
+        const rec = quizState.answers[qKey(paper.id, q.id)];
+        if (rec) { done++; if (rec.ok) ok++; }
+      }
+      const dots = visibleQuestions.map((q, i) => {
+        const rec = quizState.answers[qKey(paper.id, q.id)];
+        const isBig = q.type === 'essay';
+        const cls = (isBig ? 'is-big ' : '') + (rec ? (rec.ok ? 'ok' : 'bad') : '');
+        const domId = 'card-' + qKey(paper.id, q.id).replace(/[^a-zA-Z0-9_-]/g, '_');
+        return `<a class="q-dot ${cls}" href="#${domId}" title="${esc(q.num)}">${isBig ? '大' + (i + 1) : (i + 1)}</a>`;
+      }).join('');
+
+      const filterBarHtml = hasBoth ? `
+        <div class="paper-filter-row">
+          <button type="button" class="btn ${paperFilter === 'all' ? 'active' : ''}" onclick="setPaperFilter('all')">全部 (${total})</button>
+          <button type="button" class="btn ${paperFilter === 'small' ? 'active' : ''}" onclick="setPaperFilter('small')">仅看选填 (${smallTotal})</button>
+          <button type="button" class="btn ${paperFilter === 'big' ? 'active' : ''}" onclick="setPaperFilter('big')">仅看大题 (${bigTotal})</button>
+        </div>
+      ` : '';
+
+      const audioHtml = paper.audioUrl ? `
+        <div class="audio-bar">
+          <strong><i class="ti ti-headphones"></i> 听力录音</strong>
+          <audio id="exam-audio" controls preload="none" src="${esc(paper.audioUrl)}"></audio>
+          <button type="button" class="btn" onclick="setAudioRate(0.9)">0.9x</button>
+          <button type="button" class="btn" onclick="setAudioRate(1.0)">1.0x</button>
+          <button type="button" class="btn" onclick="setAudioRate(1.15)">1.15x</button>
+          <a class="btn" href="${esc(paper.audioUrl)}" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>新标签</a>
+        </div>
+      ` : '';
+
+      let lastSec = null;
+      let shownPassages = new Set();
+      let cardsHtml = '';
+      visibleQuestions.forEach((q, idx) => {
+        if (q.section && q.section !== lastSec) {
+          lastSec = q.section;
+          cardsHtml += `<div class="sec-banner ${q.type === 'essay' ? 'is-big' : ''}"><i class="ti ti-bookmark"></i>${esc(q.section)}</div>`;
+        }
+        if (q.passageId && paper.passages && paper.passages[q.passageId] && !shownPassages.has(q.passageId)) {
+          shownPassages.add(q.passageId);
+          const ps = paper.passages[q.passageId];
+          cardsHtml += `
+            <details class="passage-card" open>
+              <summary><span><i class="ti ti-article"></i> ${esc(ps.title)}</span><span>点击折叠/展开原文</span></summary>
+              <div class="passage-body">${ps.body}</div>
+            </details>
+          `;
+        }
+        cardsHtml += renderQuestionCard(paper, q, idx, false);
+      });
+
+      const fl = PAPER_FILE_LINKS[paper.id] || {};
+      const pdfBtns = (fl.file ? `<a class="btn" href="${esc(fl.file)}" target="_blank" rel="noopener noreferrer"><i class="ti ti-file-type-pdf"></i>原卷 PDF</a>` : '')
+        + (fl.ans ? `<a class="btn mint" href="${esc(fl.ans)}" target="_blank" rel="noopener noreferrer"><i class="ti ti-checklist"></i>全卷答案</a>` : '');
+      return `
+        <section class="quiz-head">
+          <div class="quiz-head-top">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn" onclick="setSubject(currentSubj)"><i class="ti ti-arrow-left"></i>返回题库</button>
+              <h2>${esc(paper.title)}</h2>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="pill mint">已做 ${done}/${total} · 对 ${ok}</span>
+              ${pdfBtns}
+              <button type="button" class="btn" onclick="resetPaper('${paper.id}')"><i class="ti ti-refresh"></i>重刷本卷</button>
+            </div>
+          </div>
+          ${filterBarHtml}
+          <div class="sheet-strip">${dots}</div>
+        </section>
+        ${audioHtml}
+        ${cardsHtml}
+      `;
+    }
+
+    function renderWrongView() {
+      const items = getAllFlatQuestions().filter(({ paper, q }) => quizState.wrong[qKey(paper.id, q.id)]);
+      if (!items.length) {
+        return `<div class="empty-box"><p>错题本目前是空的，太棒了！去刷几套真题热身吧。</p><button class="btn primary" onclick="setSubject('all')">返回题库列表</button></div>`;
+      }
+      return `
+        <section class="quiz-head">
+          <div class="quiz-head-top">
+            <div style="display:flex;align-items:center;gap:8px">
+              <button type="button" class="btn" onclick="setSubject(currentSubj)"><i class="ti ti-arrow-left"></i>返回题库</button>
+              <h2>错题本专项消灭（共 ${items.length} 题）</h2>
+            </div>
+            <button type="button" class="btn" onclick="clearWrongAnswers()">重置错题作答状态</button>
+          </div>
+        </section>
+        ${items.map(({ paper, q }, i) => renderQuestionCard(paper, q, i, true)).join('')}
+      `;
+    }
+
+    function renderRandomView() {
+      return `
+        <section class="quiz-head">
+          <div class="quiz-head-top">
+            <div style="display:flex;align-items:center;gap:8px">
+              <button type="button" class="btn" onclick="setSubject(currentSubj)"><i class="ti ti-arrow-left"></i>返回题库</button>
+              <h2>随机 15 题综合速测</h2>
+            </div>
+            <button type="button" class="btn mint" onclick="openRandomDrill()"><i class="ti ti-dice-5"></i>换一批 15 题</button>
+          </div>
+        </section>
+        ${randomItems.map(({ paper, q }, i) => renderQuestionCard(paper, q, i, true)).join('')}
+      `;
+    }
+
+    function findQ(paperId, qid) {
+      const paper = window.QUIZ_PAPERS.find(p => p.id === paperId);
+      if (!paper) return null;
+      const q = paper.questions.find(x => x.id === qid);
+      return q ? { paper, q } : null;
+    }
+
+    function pickChoice(paperId, qid, choiceKey) {
+      const found = findQ(paperId, qid);
+      if (!found) return;
+      const ok = choiceKey === found.q.answer;
+      const k = qKey(paperId, qid);
+      quizState.answers[k] = { val: choiceKey, ok };
+      if (!ok) quizState.wrong[k] = true;
+      saveState();
+      rerenderCard(paperId, qid);
+    }
+
+    function submitFill(paperId, qid, inputId) {
+      const found = findQ(paperId, qid);
+      const inp = document.getElementById(inputId);
+      if (!found || !inp) return;
+      const raw = inp.value.trim();
+      if (!raw) return;
+      const norm = normalizeFill(raw);
+      const accepts = (found.q.accept && found.q.accept.length ? found.q.accept : [found.q.answer])
+        .map(normalizeFill);
+      const ok = accepts.includes(norm);
+      const k = qKey(paperId, qid);
+      quizState.answers[k] = { val: raw, ok };
+      if (!ok) quizState.wrong[k] = true;
+      saveState();
+      rerenderCard(paperId, qid);
+    }
+
+    function skipReveal(paperId, qid) {
+      const k = qKey(paperId, qid);
+      quizState.answers[k] = { val: '', ok: false };
+      quizState.wrong[k] = true;
+      saveState();
+      rerenderCard(paperId, qid);
+    }
+
+    function revealSelf(paperId, qid) {
+      revealedSelf[qKey(paperId, qid)] = true;
+      rerenderCard(paperId, qid);
+    }
+
+    function markSelf(paperId, qid, ok) {
+      const k = qKey(paperId, qid);
+      quizState.answers[k] = { val: ok ? 'self-ok' : 'self-bad', ok };
+      if (!ok) quizState.wrong[k] = true;
+      else delete quizState.wrong[k];
+      saveState();
+      rerenderCard(paperId, qid);
+    }
+
+    function removeWrong(paperId, qid) {
+      delete quizState.wrong[qKey(paperId, qid)];
+      saveState();
+      if (currentView === 'wrong') renderApp();
+      else rerenderCard(paperId, qid);
+    }
+
+    function resetPaper(paperId) {
+      const p = window.QUIZ_PAPERS.find(x => x.id === paperId);
+      if (!p) return;
+      for (const q of p.questions) {
+        delete quizState.answers[qKey(paperId, q.id)];
+      }
+      revealedSelf = {};
+      saveState();
+      renderApp();
+    }
+
+    function clearWrongAnswers() {
+      for (const k of Object.keys(quizState.wrong)) {
+        if (quizState.wrong[k]) delete quizState.answers[k];
+      }
+      revealedSelf = {};
+      saveState();
+      renderApp();
+    }
+
+    function setAudioRate(rate) {
+      const a = document.getElementById('exam-audio');
+      if (a) a.playbackRate = rate;
+    }
+
+    function rerenderCard(paperId, qid) {
+      const found = findQ(paperId, qid);
+      if (!found) return;
+      const domId = 'card-' + qKey(paperId, qid).replace(/[^a-zA-Z0-9_-]/g, '_');
+      const el = document.getElementById(domId);
+      if (el) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = renderQuestionCard(found.paper, found.q, 0, currentView !== 'paper');
+        const newEl = tmp.firstElementChild;
+        el.replaceWith(newEl);
+        decorateNode(newEl);
+      }
+      // Update answer sheet bubble if in paper view
+      if (currentView === 'paper') {
+        const rec = quizState.answers[qKey(paperId, qid)];
+        const dot = document.querySelector(`.q-dot[href="#${domId}"]`);
+        if (dot && rec) {
+          dot.classList.toggle('ok', !!rec.ok);
+          dot.classList.toggle('bad', !rec.ok);
+        }
+      }
+      renderStats();
+    }
+
+    function highlightC(codeEl) {
+      const src = codeEl.textContent;
+      const tokenRe = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|^\s*#\s*[a-zA-Z_]+|\b(?:auto|break|case|char|const|continue|default|do|double|else|enum|extern|float|for|goto|if|int|long|register|return|short|signed|sizeof|static|struct|switch|typedef|union|unsigned|void|volatile|while|FILE|size_t)\b|\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?[fFuUlL]*\b)/gm;
+      let out = '', last = 0, m;
+      while ((m = tokenRe.exec(src)) !== null) {
+        if (m.index > last) out += esc(src.slice(last, m.index));
+        const tok = m[0];
+        let cls = 'tok-kw';
+        if (tok.startsWith('/*') || tok.startsWith('//')) cls = 'tok-cmt';
+        else if (tok.startsWith('"') || tok.startsWith("'")) cls = 'tok-str';
+        else if (tok.trimStart().startsWith('#')) cls = 'tok-pp';
+        else if (/^\d/.test(tok)) cls = 'tok-num';
+        out += '<span class="' + cls + '">' + esc(tok) + '</span>';
+        last = m.index + tok.length;
+      }
+      if (last < src.length) out += esc(src.slice(last));
+      codeEl.innerHTML = out;
+    }
+
+    function decorateNode(root) {
+      root.querySelectorAll('pre code.lang-c').forEach(highlightC);
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(root, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function renderApp() {
+      const app = document.getElementById('app');
+      if (currentView === 'paper') {
+        const p = window.QUIZ_PAPERS.find(x => x.id === activePaperId);
+        app.innerHTML = p ? renderPaperView(p) : renderPaperList();
+      } else if (currentView === 'wrong') {
+        app.innerHTML = renderWrongView();
+      } else if (currentView === 'random') {
+        app.innerHTML = renderRandomView();
+      } else {
+        app.innerHTML = renderPaperList();
+      }
+      renderStats();
+      decorateNode(app);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      mergeBigQuestions();
+      loadState();
+      const params = new URLSearchParams(location.search);
+      const pid = params.get('paper');
+      const subj = params.get('subject');
+      const mode = params.get('mode');
+      if (pid && window.QUIZ_PAPERS.some(p => p.id === pid)) {
+        openPaper(pid);
+      } else if (mode === 'wrong') {
+        openWrongBook();
+      } else if (subj && ['math', 'lin', 'c', 'eng'].includes(subj)) {
+        setSubject(subj);
+      } else {
+        renderApp();
+      }
+    });
+  </script>
+</body>
+</html>
