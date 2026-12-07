@@ -1,0 +1,5 @@
+.DS_Store
+Thumbs.db
+*.log
+# 如需在本地放置私人 PDF 资料，取消下方注释避免误提交到公开仓库
+# public/files/**/*.pdf
