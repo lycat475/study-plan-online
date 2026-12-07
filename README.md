@@ -1,6 +1,6 @@
 # Study Plan Online
 
-一个单文件、零框架依赖、开箱即用的互动学习计划与期末复习打卡面板，采用 **Neo-Brutalist Sticker Planner（新粗野 / 贴纸手账风）** 设计，支持一键部署到 Cloudflare Pages。
+一个单文件、零框架依赖、开箱即用的互动学习计划与期末复习打卡面板，采用 **Neo-Brutalist Sticker Planner** 设计，支持一键部署到 Cloudflare Pages。
 
 ## 核心特性
 
