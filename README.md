@@ -1,4 +1,4 @@
-# Study Plan Online · 新粗野手账风学习计划面板
+# Study Plan Online
 
 一个单文件、零框架依赖、开箱即用的互动学习计划与期末复习打卡面板，采用 **Neo-Brutalist Sticker Planner（新粗野 / 贴纸手账风）** 设计，支持一键部署到 Cloudflare Pages。
 
@@ -30,12 +30,6 @@
 - 修改日程：编辑 `public/index.html` 中的 `MILESTONES`、`DAYS`、`BLOGS`、`CLUB_MODULES` 数组即可。
 - 挂载本地 PDF：将 PDF 放入 `public/files/`（参见 `public/files/README.md`），在 `RESOURCES` 中配置 `file` 与 `ansFile`。
 - 可选云端同步：参考 `public/_worker.example.js`，在 Cloudflare Pages 绑定名为 `STUDY_KV` 的 KV 命名空间并填入你的 AES-256-GCM 密文即可开启“访客只读 + 口令鉴权写入”。
-
-## 致谢
-
-- 历年真题直链来源于开源项目 [JNSEC-OpenSource-Community/JNU-EXAM](https://github.com/JNSEC-OpenSource-Community/JNU-EXAM)。
-- 图标库使用 [Tabler Icons](https://tabler.io/icons)。
-- 设计规范详见 [DESIGN.md](./DESIGN.md)。
 
 ## License
 
